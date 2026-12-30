@@ -1,0 +1,20 @@
+:root{
+--sf-accent:#7a3f2d;
+--sf-on-accent:#ffffff;
+--sf-accent-text:#7a3f2d;
+--sf-brand:#7a3f2d;
+--sf-brand-ink:#ffffff;
+--sf-bg:#f7f4ee;
+--sf-surface:#ffffff;
+--sf-bg-alt:#eee9df;
+--sf-ink:#161513;
+--sf-muted:#5c5851;
+--sf-border:#dfd8cc;
+--sf-font-display:"Lora", Georgia, serif;
+--sf-font-body:"Plus Jakarta Sans", sans-serif;
+--sf-radius:14px;
+--sf-radius-lg:22px;
+--sf-btn-radius:999px;
+--sf-section-pad:clamp(2.25rem, 4.5cqi, 4.25rem);
+--sf-motif-opacity:0.12;
+}

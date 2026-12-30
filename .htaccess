@@ -1,0 +1,25 @@
+# Block direct web access to private directories, config, Composer files, and dotfiles.
+Options -Indexes
+
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+
+    # Deny access to dotfiles and sensitive root files.
+    RewriteRule (^|/)\. - [F,L]
+    RewriteRule ^(app|storage|vendor)/ - [F,L]
+    RewriteRule ^(composer\.json|composer\.lock|BUILD_RULES\.md|PROGRESS\.md|FILES\.md|README\.md)$ - [F,L]
+
+    # Route everything else into public/ if Apache document root points to project root.
+    RewriteCond %{REQUEST_URI} !^/public/
+    RewriteRule ^(.*)$ public/$1 [L]
+</IfModule>
+
+<FilesMatch "^(\.|composer\.(json|lock)|.*\.(md|sqlite|sqlite3|log|env))$">
+    <IfModule mod_authz_core.c>
+        Require all denied
+    </IfModule>
+    <IfModule !mod_authz_core.c>
+        Order allow,deny
+        Deny from all
+    </IfModule>
+</FilesMatch>

@@ -1,0 +1,17 @@
+:root{
+--sf-brand:#1f2933;
+--sf-brand-ink:#ffffff;
+--sf-bg:#f7f4ee;
+--sf-surface:#ffffff;
+--sf-bg-alt:#eee9df;
+--sf-ink:#161513;
+--sf-muted:#5c5851;
+--sf-border:#dfd8cc;
+--sf-font-display:"Newsreader", Georgia, serif;
+--sf-font-body:"Plus Jakarta Sans", sans-serif;
+--sf-radius:8px;
+--sf-radius-lg:14px;
+--sf-btn-radius:8px;
+--sf-section-pad:clamp(3rem, 5.5vw, 4.75rem);
+--sf-motif-opacity:0.12;
+}

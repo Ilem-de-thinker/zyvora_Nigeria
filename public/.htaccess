@@ -1,0 +1,32 @@
+# Front controller routing for public/ web root.
+Options -Indexes -MultiViews
+
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+
+    # Block dotfiles inside public/.
+    RewriteRule (^|/)\. - [F,L]
+
+    # Serve existing static files and directories directly.
+    RewriteCond %{REQUEST_FILENAME} -f [OR]
+    RewriteCond %{REQUEST_FILENAME} -d
+    RewriteRule ^ - [L]
+
+    # Send all remaining requests to the single front controller.
+    RewriteRule ^ index.php [L]
+</IfModule>
+
+<IfModule mod_mime.c>
+    AddType application/manifest+json .webmanifest
+</IfModule>
+
+<IfModule mod_headers.c>
+    <Files "sw.js">
+        Header set Cache-Control "no-cache, no-store, must-revalidate"
+        Header set Service-Worker-Allowed "/"
+    </Files>
+    <Files "manifest.webmanifest">
+        Header set Content-Type "application/manifest+json; charset=utf-8"
+        Header set Cache-Control "public, max-age=3600"
+    </Files>
+</IfModule>

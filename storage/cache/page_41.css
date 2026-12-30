@@ -1,0 +1,16 @@
+:root{
+--sf-brand:#1f2933;
+--sf-brand-ink:#ffffff;
+--sf-bg:#f7f5f0;
+--sf-surface:#ffffff;
+--sf-bg-alt:#efece5;
+--sf-ink:#171614;
+--sf-muted:#5b5852;
+--sf-border:#e2ddd3;
+--sf-font-display:"Newsreader", Georgia, serif;
+--sf-font-body:"Plus Jakarta Sans", sans-serif;
+--sf-radius:8px;
+--sf-radius-lg:14px;
+--sf-btn-radius:8px;
+--sf-section-pad:clamp(3rem, 6vw, 5rem);
+}

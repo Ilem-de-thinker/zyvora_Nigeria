@@ -1,0 +1,20 @@
+:root{
+--sf-accent:#1e2c26;
+--sf-on-accent:#ffffff;
+--sf-accent-text:#1e2c26;
+--sf-brand:#1e2c26;
+--sf-brand-ink:#ffffff;
+--sf-bg:#f7f4ee;
+--sf-surface:#ffffff;
+--sf-bg-alt:#eee9df;
+--sf-ink:#161513;
+--sf-muted:#5c5851;
+--sf-border:#dfd8cc;
+--sf-font-display:"Newsreader", Georgia, serif;
+--sf-font-body:"Plus Jakarta Sans", sans-serif;
+--sf-radius:2px;
+--sf-radius-lg:4px;
+--sf-btn-radius:2px;
+--sf-section-pad:clamp(3rem, 6cqi, 5.5rem);
+--sf-motif-opacity:0.12;
+}

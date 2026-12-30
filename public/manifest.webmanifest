@@ -1,0 +1,82 @@
+{
+  "id": "/",
+  "name": "Zyvora Nigeria",
+  "short_name": "Zyvora NG",
+  "description": "Online storefronts and service pages built for Nigerian businesses—with direct WhatsApp chat, verified stores, and buyer protection.",
+  "lang": "en-NG",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "display_override": ["standalone", "minimal-ui"],
+  "orientation": "portrait-primary",
+  "theme_color": "#1b3d33",
+  "background_color": "#f7f5f0",
+  "categories": ["business", "shopping"],
+  "icons": [
+    {
+      "src": "/assets/img/pwa-192x192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/assets/img/pwa-512x512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/assets/img/pwa-maskable-192x192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
+      "src": "/assets/img/pwa-maskable-512x512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Dashboard",
+      "short_name": "Dashboard",
+      "description": "Manage your store, orders, and pages",
+      "url": "/dashboard",
+      "icons": [
+        {
+          "src": "/assets/img/pwa-192x192.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
+    },
+    {
+      "name": "Explore stores",
+      "short_name": "Explore",
+      "description": "Browse verified Nigerian businesses on Zyvora",
+      "url": "/explore",
+      "icons": [
+        {
+          "src": "/assets/img/pwa-192x192.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
+    },
+    {
+      "name": "Sign in",
+      "short_name": "Sign in",
+      "description": "Sign in to your Zyvora Nigeria account",
+      "url": "/login",
+      "icons": [
+        {
+          "src": "/assets/img/pwa-192x192.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
+    }
+  ]
+}

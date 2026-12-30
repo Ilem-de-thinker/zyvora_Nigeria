@@ -1,0 +1,6 @@
+{
+  "name": "Zyvora Nigeria",
+  "description": "Online storefronts, service pages, buyer protection, and WhatsApp commerce built for Nigerian businesses.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
