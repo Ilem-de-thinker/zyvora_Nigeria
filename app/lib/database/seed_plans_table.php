@@ -28,7 +28,7 @@ function seed_plans_table(PDO $pdo, string $basePath): void
 
     $stmt = $pdo->prepare(
         db_insert_ignore_keyword($pdo) . ' INTO plans (code, name, monthly_kobo, yearly_kobo, max_items, max_images, allow_custom_color, allow_ai_tools, is_active, created_at, updated_at)
-         VALUES (:code, :name, :monthly, :yearly, :max_items, :max_images, :color, :ai, :active, :now, :now)'
+         VALUES (:code, :name, :monthly, :yearly, :max_items, :max_images, :color, :ai, :active, :created_at, :updated_at)'
     );
 
     foreach ($plans as $plan) {
@@ -42,7 +42,8 @@ function seed_plans_table(PDO $pdo, string $basePath): void
             ':color' => !empty($plan['allow_custom_color']) ? 1 : 0,
             ':ai' => !empty($plan['allow_ai_tools']) ? 1 : 0,
             ':active' => (int) ($plan['is_active'] ?? 1),
-            ':now' => $now,
+            ':created_at' => $now,
+            ':updated_at' => $now,
         ]);
     }
 }

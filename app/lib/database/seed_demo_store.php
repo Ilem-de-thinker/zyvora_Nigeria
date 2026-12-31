@@ -75,14 +75,16 @@ if (is_array($existingBiz)) {
     if ($userId === false) {
         $pdo->prepare(
             'INSERT INTO users (name, email, password_hash, role, status, email_verified_at, created_at, updated_at)
-             VALUES (:name, :email, :hash, :role, :status, :now, :now, :now)'
+             VALUES (:name, :email, :hash, :role, :status, :email_verified_at, :created_at, :updated_at)'
         )->execute([
             ':name' => 'Zuri Demo Merchant',
             ':email' => 'demo@zyvora.com.ng',
             ':hash' => password_hash(bin2hex(random_bytes(16)), PASSWORD_DEFAULT),
             ':role' => 'merchant',
             ':status' => 'active',
-            ':now' => $now,
+            ':email_verified_at' => $now,
+            ':created_at' => $now,
+            ':updated_at' => $now,
         ]);
         $userId = (int) $pdo->lastInsertId();
     } else {
@@ -102,19 +104,20 @@ if (is_array($existingBiz)) {
             'Same-day dispatch across Lagos. 2–4 working days nationwide.',
             'Pay via bank transfer after we confirm stock on WhatsApp.',
             'hello@zurilinen.ng', '14 Adeola Odeku Street, Victoria Island, Lagos',
-            'https://instagram.com/zurilinenhouse', 'https://tiktok.com/@zurilinenhouse', 'active', :now, :now
+            'https://instagram.com/zurilinenhouse', 'https://tiktok.com/@zurilinenhouse', 'active', :created_at, :updated_at
         )"
     )->execute([
         ':user_id' => $userId,
         ':about' => "Zuri Linen House creates breathable everyday clothing cut from natural linen and hand-dyed Nigerian cotton.\n\nEach piece is produced in small batches in Lagos and shipped directly to your door.",
-        ':now' => $now,
+        ':created_at' => $now,
+        ':updated_at' => $now,
     ]);
     $businessId = (int) $pdo->lastInsertId();
 
-    $catStmt = $pdo->prepare('INSERT INTO categories (business_id, name, slug, sort_order, created_at, updated_at) VALUES (:bid, :name, :slug, :sort, :now, :now)');
+    $catStmt = $pdo->prepare('INSERT INTO categories (business_id, name, slug, sort_order, created_at, updated_at) VALUES (:bid, :name, :slug, :sort, :created_at, :updated_at)');
     $catIds = [];
     foreach ([['Shirts', 'shirts', 1], ['Trousers', 'trousers', 2], ['Accessories', 'accessories', 3]] as [$cName, $cSlug, $sort]) {
-        $catStmt->execute([':bid' => $businessId, ':name' => $cName, ':slug' => $cSlug, ':sort' => $sort, ':now' => $now]);
+        $catStmt->execute([':bid' => $businessId, ':name' => $cName, ':slug' => $cSlug, ':sort' => $sort, ':created_at' => $now, ':updated_at' => $now]);
         $catIds[$cSlug] = (int) $pdo->lastInsertId();
     }
 
@@ -131,7 +134,7 @@ if (is_array($existingBiz)) {
 
     $prodStmt = $pdo->prepare(
         'INSERT INTO products (business_id, category_id, name, slug, description, price_kobo, compare_at_kobo, is_available, is_featured, variants_text, seo_description, sort_order, created_at, updated_at)
-         VALUES (:bid, :cid, :name, :slug, :desc, :price, :compare, :avail, :feat, :variants, :seo, :sort, :now, :now)'
+         VALUES (:bid, :cid, :name, :slug, :desc, :price, :compare, :avail, :feat, :variants, :seo, :sort, :created_at, :updated_at)'
     );
     $imgStmt = $pdo->prepare('INSERT INTO product_images (business_id, product_id, image_path, alt_text, sort_order, created_at) VALUES (:bid, :pid, :path, :alt, :sort, :now)');
 
@@ -139,7 +142,7 @@ if (is_array($existingBiz)) {
         $prodStmt->execute([
             ':bid' => $businessId, ':cid' => $catIds[$catSlug], ':name' => $pName, ':slug' => $pSlug,
             ':desc' => $desc, ':price' => $price, ':compare' => $compare, ':avail' => $avail, ':feat' => $feat,
-            ':variants' => $variants, ':seo' => $desc, ':sort' => $i + 1, ':now' => $now,
+            ':variants' => $variants, ':seo' => $desc, ':sort' => $i + 1, ':created_at' => $now, ':updated_at' => $now,
         ]);
         $productId = (int) $pdo->lastInsertId();
         $file = $pSlug . '.jpg';
@@ -195,7 +198,7 @@ $pLookup = $pdo->prepare('SELECT id FROM products WHERE business_id = :bid AND s
 $vCount = $pdo->prepare('SELECT COUNT(*) FROM product_variants WHERE business_id = :bid AND product_id = :pid');
 $vIns = $pdo->prepare(
     'INSERT INTO product_variants (business_id, product_id, name, price_delta_kobo, stock_qty, is_active, sort_order, created_at, updated_at)
-     VALUES (:bid, :pid, :name, :delta, :stock, 1, :sort, :now, :now)'
+         VALUES (:bid, :pid, :name, :delta, :stock, 1, :sort, :created_at, :updated_at)'
 );
 foreach ($variantTemplates as $pSlug => $rows) {
     $pLookup->execute([':bid' => $businessId, ':slug' => $pSlug]);
@@ -210,7 +213,7 @@ foreach ($variantTemplates as $pSlug => $rows) {
     foreach ($rows as $idx => [$vName, $delta, $stock]) {
         $vIns->execute([
             ':bid' => $businessId, ':pid' => (int) $pid, ':name' => $vName,
-            ':delta' => $delta, ':stock' => $stock, ':sort' => $idx + 1, ':now' => $now,
+            ':delta' => $delta, ':stock' => $stock, ':sort' => $idx + 1, ':created_at' => $now, ':updated_at' => $now,
         ]);
     }
 }

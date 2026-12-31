@@ -75,7 +75,7 @@ $userId = $uStmt->fetchColumn();
 if ($userId === false) {
     $ins = $pdo->prepare(
         'INSERT INTO users (name, email, password_hash, role, status, created_at, updated_at)
-         VALUES (:name, :email, :hash, :role, :status, :now, :now)'
+         VALUES (:name, :email, :hash, :role, :status, :created_at, :updated_at)'
     );
     $ins->execute([
         ':name' => 'Adeola Balogun',
@@ -83,7 +83,8 @@ if ($userId === false) {
         ':hash' => password_hash(bin2hex(random_bytes(24)), PASSWORD_DEFAULT),
         ':role' => 'merchant',
         ':status' => 'active',
-        ':now' => $now,
+        ':created_at' => $now,
+        ':updated_at' => $now,
     ]);
     $userId = (int) $pdo->lastInsertId();
 } else {
@@ -132,7 +133,7 @@ if ($bizId === false) {
             :user_id, 'business', 'demo-services', :name, :category, :wa, :brand, :font, 'warm',
             :logo, :cover, :announcement, :headline, :tagline, :about,
             :email, :address, :ig, 'active',
-            :steps, :testimonials, :sections, :now, :now
+            :steps, :testimonials, :sections, :created_at, :updated_at
         )"
     );
     $ins->execute([
@@ -154,7 +155,8 @@ if ($bizId === false) {
         ':steps' => $stepsJson,
         ':testimonials' => $testimonialsJson,
         ':sections' => $sectionsJson,
-        ':now' => $now,
+        ':created_at' => $now,
+        ':updated_at' => $now,
     ]);
     $bizId = (int) $pdo->lastInsertId();
 } else {
@@ -186,7 +188,7 @@ $services = [
 
 $svcStmt = $pdo->prepare(
     db_insert_ignore_keyword($pdo) . ' INTO services (business_id, name, slug, description, price_kobo, price_label, duration_label, image_path, is_featured, is_active, sort_order, created_at, updated_at)
-     VALUES (:bid, :name, :slug, :desc, :kobo, :label, :duration, :img, :featured, 1, :sort, :now, :now)'
+         VALUES (:bid, :name, :slug, :desc, :kobo, :label, :duration, :img, :featured, 1, :sort, :created_at, :updated_at)'
 );
 foreach ($services as $idx => $s) {
     demo_biz_image($imgDir . '/' . $s['img'], 800, 500, $s['bg'], $s['acc'], [60, 58, 52], strtoupper($s['slug']));
@@ -201,7 +203,8 @@ foreach ($services as $idx => $s) {
         ':img' => '/uploads/demo-business/' . $s['img'],
         ':featured' => $s['featured'],
         ':sort' => $idx + 1,
-        ':now' => $now,
+        ':created_at' => $now,
+        ':updated_at' => $now,
     ]);
 }
 
@@ -221,7 +224,7 @@ $sLookup = $pdo->prepare('SELECT id FROM services WHERE business_id = :bid AND s
 $svCount = $pdo->prepare('SELECT COUNT(*) FROM service_variants WHERE business_id = :bid AND service_id = :sid');
 $svIns = $pdo->prepare(
     'INSERT INTO service_variants (business_id, service_id, name, price_delta_kobo, duration_label, is_active, sort_order, created_at, updated_at)
-     VALUES (:bid, :sid, :name, :delta, :dur, 1, :sort, :now, :now)'
+         VALUES (:bid, :sid, :name, :delta, :dur, 1, :sort, :created_at, :updated_at)'
 );
 foreach ($svcVariantTemplates as $sSlug => $rows) {
     $sLookup->execute([':bid' => $bizId, ':slug' => $sSlug]);
@@ -236,7 +239,7 @@ foreach ($svcVariantTemplates as $sSlug => $rows) {
     foreach ($rows as $idx => [$vName, $delta, $dur]) {
         $svIns->execute([
             ':bid' => $bizId, ':sid' => (int) $sid, ':name' => $vName,
-            ':delta' => $delta, ':dur' => $dur, ':sort' => $idx + 1, ':now' => $now,
+            ':delta' => $delta, ':dur' => $dur, ':sort' => $idx + 1, ':created_at' => $now, ':updated_at' => $now,
         ]);
     }
 }
@@ -256,7 +259,7 @@ if ($existingPort === 0) {
     ];
     $pStmt = $pdo->prepare(
         'INSERT INTO portfolio_items (business_id, title, description, image_path, client_name, completed_on, category, is_featured, sort_order, created_at, updated_at)
-         VALUES (:bid, :title, :desc, :img, :client, :date, :cat, :feat, :sort, :now, :now)'
+         VALUES (:bid, :title, :desc, :img, :client, :date, :cat, :feat, :sort, :created_at, :updated_at)'
     );
     foreach ($portfolio as $idx => $p) {
         demo_biz_image($imgDir . '/' . $p['img'], 800, 600, $p['bg'], $p['acc'], [50, 48, 44], strtoupper($p['cat']));
@@ -270,7 +273,8 @@ if ($existingPort === 0) {
             ':cat' => $p['cat'],
             ':feat' => $p['feat'],
             ':sort' => $idx + 1,
-            ':now' => $now,
+            ':created_at' => $now,
+            ':updated_at' => $now,
         ]);
     }
 }

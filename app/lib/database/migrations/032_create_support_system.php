@@ -217,7 +217,7 @@ return static function (PDO $pdo): void {
         ];
         $artStmt = $pdo->prepare(
             'INSERT INTO help_articles (slug, category, title, summary, body, is_published, created_at, updated_at)
-             VALUES (:slug, :cat, :title, :summary, :body, 1, :now, :now)'
+             VALUES (:slug, :cat, :title, :summary, :body, 1, :created_at, :updated_at)'
         );
         foreach ($articles as [$slug, $cat, $title, $summary, $body]) {
             $artStmt->execute([
@@ -226,7 +226,8 @@ return static function (PDO $pdo): void {
                 ':title' => $title,
                 ':summary' => $summary,
                 ':body' => $body,
-                ':now' => $now,
+                ':created_at' => $now,
+                ':updated_at' => $now,
             ]);
         }
     }
@@ -244,10 +245,10 @@ return static function (PDO $pdo): void {
         ];
         $cStmt = $pdo->prepare(
             'INSERT INTO canned_replies (scope, business_id, title, body, created_at, updated_at)
-             VALUES (:scope, NULL, :title, :body, :now, :now)'
+             VALUES (:scope, NULL, :title, :body, :created_at, :updated_at)'
         );
         foreach ($canned as [$scope, $title, $body]) {
-            $cStmt->execute([':scope' => $scope, ':title' => $title, ':body' => $body, ':now' => $now]);
+            $cStmt->execute([':scope' => $scope, ':title' => $title, ':body' => $body, ':created_at' => $now, ':updated_at' => $now]);
         }
     }
 };

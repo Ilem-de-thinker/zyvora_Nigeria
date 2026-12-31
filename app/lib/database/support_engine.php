@@ -128,7 +128,7 @@ function support_create_thread(PDO $pdo, array $settings, array $data): array
             :ref, :channel, :bid, :uid, :oid, :pid, :sid,
             :cat, :prio, :subj, :status, :rname, :remail, :rphone,
             :tok, :esc, :pub, :plan,
-            :ustaff, :umerch, 0, :now, :now, :now
+            :ustaff, :umerch, 0, :last_message_at, :created_at, :updated_at
         )'
     )->execute([
         ':ref' => $ref,
@@ -151,7 +151,9 @@ function support_create_thread(PDO $pdo, array $settings, array $data): array
         ':plan' => !empty($data['plan_tier']) ? mb_substr((string) $data['plan_tier'], 0, 40) : null,
         ':ustaff' => $unreadStaff,
         ':umerch' => $unreadMerchant,
-        ':now' => $now,
+        ':last_message_at' => $now,
+        ':created_at' => $now,
+        ':updated_at' => $now,
     ]);
     $threadId = (int) $pdo->lastInsertId();
 
@@ -314,7 +316,7 @@ function support_add_message(
         $pdo->prepare(
             'UPDATE support_threads
              SET status = :st, unread_for_staff = :us, unread_for_merchant = :um, unread_for_customer = :uc,
-                 first_response_at = :fr, last_message_at = :now, updated_at = :now
+                 first_response_at = :fr, last_message_at = :last_message_at, updated_at = :updated_at
              WHERE id = :id'
         )->execute([
             ':st' => $newStatus,
@@ -322,7 +324,8 @@ function support_add_message(
             ':um' => $unreadMerch,
             ':uc' => $unreadCust,
             ':fr' => $firstResp,
-            ':now' => $now,
+            ':last_message_at' => $now,
+            ':updated_at' => $now,
             ':id' => $threadId,
         ]);
 

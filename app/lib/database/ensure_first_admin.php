@@ -44,13 +44,14 @@ function ensure_first_admin(PDO $pdo, array $settings): void
     $randomHash = password_hash(bin2hex(random_bytes(32)), PASSWORD_DEFAULT);
     $insert = $pdo->prepare(
         "INSERT INTO users (name, email, password_hash, role, status, created_at, updated_at)
-         VALUES (:name, :email, :hash, 'admin', 'active', :now, :now)"
+         VALUES (:name, :email, :hash, 'admin', 'active', :created_at, :updated_at)"
     );
     $insert->execute([
         ':name' => 'Admin',
         ':email' => $adminEmail,
         ':hash' => $randomHash,
-        ':now' => $now,
+        ':created_at' => $now,
+        ':updated_at' => $now,
     ]);
     $newId = (int) $pdo->lastInsertId();
     write_audit_log($pdo, 'admin.bootstrapped', $newId, null, 'user', $newId, ['source' => 'ADMIN_EMAIL_create']);

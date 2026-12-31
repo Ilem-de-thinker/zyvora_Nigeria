@@ -135,9 +135,9 @@ function complete_order_payment(
 
         $pdo->prepare(
             "UPDATE orders
-             SET status = 'paid', paid_at = :now, stock_reduced = 1, updated_at = :now
+             SET status = 'paid', paid_at = :paid_at, stock_reduced = 1, updated_at = :updated_at
              WHERE id = :id AND business_id = :bid"
-        )->execute([':now' => $now, ':id' => $orderId, ':bid' => $businessId]);
+        )->execute([':paid_at' => $now, ':updated_at' => $now, ':id' => $orderId, ':bid' => $businessId]);
 
         $pdo->prepare(
             'INSERT INTO paystack_events (reference, event_type, status, processed_at)
