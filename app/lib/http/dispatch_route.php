@@ -62,6 +62,10 @@ function dispatch_route(string $basePath, array $settings, PDO $pdo): void
     if ($result[0] === Dispatcher::METHOD_NOT_ALLOWED) {
         http_response_code(405);
         header('Allow: ' . implode(', ', $result[1]));
+        log_http_error((string) ($settings['paths']['logs'] ?? ''), 405, 'Method not allowed', [
+            'allowed_methods' => implode(', ', $result[1]),
+            'uri' => $uri,
+        ]);
         echo render_view($viewsDir, 'error_404', [
             'appName' => $appName,
             'pageTitle' => 'Method not allowed',
@@ -72,6 +76,9 @@ function dispatch_route(string $basePath, array $settings, PDO $pdo): void
         return;
     }
 
+    log_http_error((string) ($settings['paths']['logs'] ?? ''), 404, 'Page not found', [
+        'uri' => $uri,
+    ]);
     http_response_code(404);
     echo render_view($viewsDir, 'error_404', [
         'appName' => $appName,
