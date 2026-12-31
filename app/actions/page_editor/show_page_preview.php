@@ -33,7 +33,6 @@ return static function (array $settings, PDO $pdo, array $params = []): void {
     $appUrl = rtrim((string) $settings['app_url'], '/');
     $type = (string) ($business['type'] ?? 'store') === 'business' ? 'business' : 'store';
 
-    header('X-Frame-Options: SAMEORIGIN');
     header('Cache-Control: no-store, max-age=0');
 
     if ($type === 'business') {

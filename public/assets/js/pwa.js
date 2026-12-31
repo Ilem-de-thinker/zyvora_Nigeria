@@ -188,7 +188,12 @@
     if (deferredPrompt) {
       var promptEvent = deferredPrompt;
       deferredPrompt = null;
-      promptEvent.prompt();
+      try {
+        promptEvent.prompt();
+      } catch (e) {
+        updateInstallButtons();
+        return;
+      }
       promptEvent.userChoice
         .then(function (choice) {
           if (choice && choice.outcome === 'accepted') {
@@ -303,7 +308,6 @@
   isIOS = detectIOS();
 
   window.addEventListener('beforeinstallprompt', function (ev) {
-    ev.preventDefault();
     deferredPrompt = ev;
     updateInstallButtons();
   });

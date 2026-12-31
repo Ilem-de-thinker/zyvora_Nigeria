@@ -22,24 +22,27 @@ function send_security_headers(bool $isProduction = true): void
         return;
     }
 
-    // No external CDNs are allowed: all scripts and styles must come from self.
+    // Scripts and styles come from self; Google Fonts is the only third-party origin, for typography.
+    $uri = (string) ($_SERVER['REQUEST_URI'] ?? '');
+    $isPreview = str_starts_with($uri, '/dashboard/page/preview');
+
     $csp = implode('; ', [
         "default-src 'self'",
         "script-src 'self'",
-        "style-src 'self' 'unsafe-inline'",
+        "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com",
         "img-src 'self' data: https:",
-        "font-src 'self'",
+        "font-src 'self' https://fonts.gstatic.com",
         "connect-src 'self'",
         "worker-src 'self'",
         "manifest-src 'self'",
-        "frame-ancestors 'none'",
+        "frame-ancestors " . ($isPreview ? "'self'" : "'none'"),
         "base-uri 'self'",
         "form-action 'self'",
         "object-src 'none'",
     ]);
 
     header('Content-Security-Policy: ' . $csp);
-    header('X-Frame-Options: DENY');
+    header('X-Frame-Options: ' . ($isPreview ? 'SAMEORIGIN' : 'DENY'));
     header('X-Content-Type-Options: nosniff');
     header('Referrer-Policy: strict-origin-when-cross-origin');
     header('Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=()');
