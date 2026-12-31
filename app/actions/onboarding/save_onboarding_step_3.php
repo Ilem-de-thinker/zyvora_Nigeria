@@ -73,9 +73,9 @@ return static function (array $settings, PDO $pdo, array $params = []): void {
     $now = gmdate('c');
     $insert = $pdo->prepare(
         'INSERT INTO businesses
-            (user_id, type, slug, name, category, whatsapp_number, brand_color, font_choice, bg_tone, logo_path, plan, account_status, kyc_status, status, created_at, updated_at)
+            (user_id, type, slug, name, category, whatsapp_number, brand_color, font_choice, bg_tone, delivery_mode, pickup_enabled, logo_path, plan, account_status, kyc_status, status, created_at, updated_at)
          VALUES
-            (:user_id, :type, :slug, :name, :category, :whatsapp_number, :brand_color, :font_choice, :bg_tone, :logo_path, :plan, :account_status, :kyc_status, :status, :created_at, :updated_at)'
+            (:user_id, :type, :slug, :name, :category, :whatsapp_number, :brand_color, :font_choice, :bg_tone, :delivery_mode, :pickup_enabled, :logo_path, :plan, :account_status, :kyc_status, :status, :created_at, :updated_at)'
     );
     $insert->execute([
         ':user_id' => $user['id'],
@@ -87,6 +87,8 @@ return static function (array $settings, PDO $pdo, array $params = []): void {
         ':brand_color' => $brandColor,
         ':font_choice' => 'editorial',
         ':bg_tone' => 'warm',
+        ':delivery_mode' => 'flat',
+        ':pickup_enabled' => 1,
         ':logo_path' => $logoPath,
         ':plan' => 'starter',
         ':account_status' => 'active',
