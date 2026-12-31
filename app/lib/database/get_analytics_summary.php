@@ -71,23 +71,29 @@ function get_analytics_summary(PDO $pdo, int $businessId, int $days = 7): array
          LEFT JOIN (
              SELECT product_id, SUM(views) AS view_count
              FROM product_daily_views
-             WHERE business_id = :bid AND stat_date >= :start
+             WHERE business_id = :bid_v AND stat_date >= :start_v
              GROUP BY product_id
          ) v ON v.product_id = p.id
          LEFT JOIN (
              SELECT oi.product_id, SUM(oi.quantity) AS order_units
              FROM order_items oi
              INNER JOIN orders ord ON ord.id = oi.order_id
-             WHERE oi.business_id = :bid
+             WHERE oi.business_id = :bid_o
                AND ord.status IN ('paid', 'shipped', 'delivered')
-               AND substr(COALESCE(ord.paid_at, ord.created_at), 1, 10) >= :start
+               AND substr(COALESCE(ord.paid_at, ord.created_at), 1, 10) >= :start_o
              GROUP BY oi.product_id
          ) o ON o.product_id = p.id
-         WHERE p.business_id = :bid
+         WHERE p.business_id = :bid_p
          ORDER BY views DESC, units_sold DESC, p.id DESC
          LIMIT 5"
     );
-    $topStmt->execute([':bid' => $businessId, ':start' => $startDate]);
+    $topStmt->execute([
+        ':bid_v' => $businessId,
+        ':start_v' => $startDate,
+        ':bid_o' => $businessId,
+        ':start_o' => $startDate,
+        ':bid_p' => $businessId,
+    ]);
     $topProducts = $topStmt->fetchAll() ?: [];
 
     return [
