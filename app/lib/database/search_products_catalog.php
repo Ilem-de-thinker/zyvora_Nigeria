@@ -64,10 +64,10 @@ function search_matching_product_ids(PDO $pdo, int $businessId, string $query): 
     $stmt = $pdo->prepare(
         "SELECT id FROM products
          WHERE business_id = :bid AND COALESCE(status, 'published') != 'draft'
-           AND (name LIKE :q OR description LIKE :q OR COALESCE(brand, '') LIKE :q OR COALESCE(tags, '') LIKE :q OR name LIKE :pfx)
+AND (name LIKE :q OR description LIKE :q2 OR COALESCE(brand, '') LIKE :q3 OR COALESCE(tags, '') LIKE :q4 OR name LIKE :pfx)
          LIMIT 200"
     );
-    $stmt->execute([':bid' => $businessId, ':q' => $like, ':pfx' => $shortPrefix]);
+    $stmt->execute([':bid' => $businessId, ':q' => $like, ':q2' => $like, ':q3' => $like, ':q4' => $like, ':pfx' => $shortPrefix]);
     return array_map('intval', $stmt->fetchAll(PDO::FETCH_COLUMN) ?: []);
 }
 

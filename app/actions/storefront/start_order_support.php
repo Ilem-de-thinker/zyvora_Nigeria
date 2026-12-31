@@ -78,14 +78,15 @@ return static function (array $settings, PDO $pdo, array $params = []): void {
         $now = gmdate('c');
         $pdo->prepare(
             "INSERT INTO dispute_cases (thread_id, business_id, order_id, reason, status, merchant_deadline_at, created_at, updated_at)
-             VALUES (:tid, :bid, :oid, :reason, 'awaiting_merchant', :deadline, :now, :now)"
+             VALUES (:tid, :bid, :oid, :reason, 'awaiting_merchant', :deadline, :created_at, :updated_at)"
         )->execute([
             ':tid' => $created['id'],
             ':bid' => (int) $biz['id'],
             ':oid' => (int) $order['id'],
             ':reason' => $issueType,
             ':deadline' => $deadline,
-            ':now' => $now,
+            ':created_at' => $now,
+            ':updated_at' => $now,
         ]);
 
         // Optional evidence upload.

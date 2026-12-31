@@ -62,14 +62,15 @@ return static function (array $settings, PDO $pdo, array $params = []): void {
     $now = gmdate('c');
     $pdo->prepare(
         "INSERT INTO store_reports (business_id, reporter_name, reporter_email, reason, details, status, created_at, updated_at)
-         VALUES (:bid, :name, :email, :reason, :details, 'open', :now, :now)"
+         VALUES (:bid, :name, :email, :reason, :details, 'open', :created_at, :updated_at)"
     )->execute([
         ':bid' => (int) $found['business']['id'],
         ':name' => $name,
         ':email' => $email !== '' ? $email : null,
         ':reason' => $reason,
         ':details' => $details,
-        ':now' => $now,
+        ':created_at' => $now,
+        ':updated_at' => $now,
     ]);
 
     $created = support_create_thread($pdo, $settings, [

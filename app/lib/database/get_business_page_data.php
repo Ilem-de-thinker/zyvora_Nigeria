@@ -145,13 +145,15 @@ function get_business_service(PDO $pdo, int $businessId, string $serviceSlug): ?
     $stmt = $pdo->prepare(
         'SELECT *
          FROM services
-         WHERE business_id = :business_id AND (slug = :slug OR LOWER(slug) = LOWER(:slug) OR (CAST(:id AS INTEGER) > 0 AND id = CAST(:id AS INTEGER))) AND is_active = 1 AND COALESCE(hidden_by_plan, 0) = 0
+         WHERE business_id = :business_id AND (slug = :slug OR LOWER(slug) = LOWER(:slug2) OR (CAST(:id AS INTEGER) > 0 AND id = CAST(:id2 AS INTEGER))) AND is_active = 1 AND COALESCE(hidden_by_plan, 0) = 0
          LIMIT 1'
     );
     $stmt->execute([
         ':business_id' => $businessId,
         ':slug' => $clean,
+        ':slug2' => $clean,
         ':id' => ctype_digit($clean) ? (int) $clean : 0,
+        ':id2' => ctype_digit($clean) ? (int) $clean : 0,
     ]);
     $row = $stmt->fetch();
     return is_array($row) ? $row : null;

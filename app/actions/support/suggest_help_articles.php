@@ -16,9 +16,9 @@ return static function (array $settings, PDO $pdo, array $params = []): void {
 
     $stmt = $pdo->prepare(
         'SELECT slug, title, summary FROM help_articles
-         WHERE is_published = 1 AND (LOWER(title) LIKE :q OR LOWER(summary) LIKE :q)
+         WHERE is_published = 1 AND (LOWER(title) LIKE :q OR LOWER(summary) LIKE :q2)
          LIMIT 5'
     );
-    $stmt->execute([':q' => '%' . mb_strtolower($q) . '%']);
+    $stmt->execute([':q' => '%' . mb_strtolower($q) . '%', ':q2' => '%' . mb_strtolower($q) . '%']);
     json_response(['articles' => $stmt->fetchAll()]);
 };

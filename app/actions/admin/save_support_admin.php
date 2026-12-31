@@ -31,8 +31,8 @@ return static function (array $settings, PDO $pdo, array $params = []): void {
             $pdo->prepare('UPDATE help_articles SET category = :c, title = :t, summary = :s, body = :b, is_published = :p, updated_at = :now WHERE id = :id')
                 ->execute([':c' => $cat, ':t' => $title, ':s' => $summary, ':b' => $body, ':p' => $published, ':now' => $now, ':id' => $id]);
         } else {
-            $pdo->prepare('INSERT INTO help_articles (slug, category, title, summary, body, is_published, created_at, updated_at) VALUES (:sl, :c, :t, :s, :b, :p, :now, :now)')
-                ->execute([':sl' => $slug . '-' . substr(bin2hex(random_bytes(2)), 0, 4), ':c' => $cat, ':t' => $title, ':s' => $summary, ':b' => $body, ':p' => $published, ':now' => $now]);
+            $pdo->prepare('INSERT INTO help_articles (slug, category, title, summary, body, is_published, created_at, updated_at) VALUES (:sl, :c, :t, :s, :b, :p, :created_at, :updated_at)')
+                ->execute([':sl' => $slug . '-' . substr(bin2hex(random_bytes(2)), 0, 4), ':c' => $cat, ':t' => $title, ':s' => $summary, ':b' => $body, ':p' => $published, ':created_at' => $now, ':updated_at' => $now]);
         }
         set_flash_message('success', 'Help article saved.');
         redirect_to('/admin/support?tab=help');
@@ -46,8 +46,8 @@ return static function (array $settings, PDO $pdo, array $params = []): void {
             $pdo->prepare("DELETE FROM canned_replies WHERE id = :id AND scope = 'admin'")->execute([':id' => $delId]);
             set_flash_message('success', 'Canned reply deleted.');
         } elseif ($title !== '' && $body !== '') {
-            $pdo->prepare("INSERT INTO canned_replies (scope, business_id, title, body, created_at, updated_at) VALUES ('admin', NULL, :t, :b, :now, :now)")
-                ->execute([':t' => mb_substr($title, 0, 80), ':b' => mb_substr($body, 0, 1500), ':now' => $now]);
+            $pdo->prepare("INSERT INTO canned_replies (scope, business_id, title, body, created_at, updated_at) VALUES ('admin', NULL, :t, :b, :created_at, :updated_at)")
+                ->execute([':t' => mb_substr($title, 0, 80), ':b' => mb_substr($body, 0, 1500), ':created_at' => $now, ':updated_at' => $now]);
             set_flash_message('success', 'Canned reply added.');
         }
         redirect_to('/admin/support?tab=canned');

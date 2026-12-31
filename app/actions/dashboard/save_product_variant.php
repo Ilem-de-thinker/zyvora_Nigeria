@@ -57,8 +57,8 @@ return static function (array $settings, PDO $pdo, array $params = []): void {
     } else {
         $pdo->prepare(
             'INSERT INTO product_variants (business_id, product_id, name, price_delta_kobo, stock_qty, is_active, sort_order, created_at, updated_at)
-             VALUES (:bid, :pid, :name, :delta, :stock, 1, 0, :now, :now)'
-        )->execute([':bid' => $businessId, ':pid' => $productId, ':name' => $name, ':delta' => $deltaKobo, ':stock' => $stockQty, ':now' => $now]);
+             VALUES (:bid, :pid, :name, :delta, :stock, 1, 0, :created_at, :updated_at)'
+        )->execute([':bid' => $businessId, ':pid' => $productId, ':name' => $name, ':delta' => $deltaKobo, ':stock' => $stockQty, ':created_at' => $now, ':updated_at' => $now]);
         $variantId = (int) $pdo->lastInsertId();
     }
 

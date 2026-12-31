@@ -64,7 +64,7 @@ return static function (array $settings, PDO $pdo, array $params = []): void {
 
         $ins = $pdo->prepare(
             "INSERT INTO ai_drafts (business_id, job_id, item_type, name, description, suggested_price_kobo, price_range_label, category_name, images_json, status, created_at, updated_at)
-             VALUES (:bid, :jid, :type, :name, :desc, :price, :range, :cat, :imgs, 'pending', :now, :now)"
+             VALUES (:bid, :jid, :type, :name, :desc, :price, :range, :cat, :imgs, 'pending', :created_at, :updated_at)"
         );
         foreach ($res['drafts'] as $idx => $draft) {
             // Keep uploaded image(s) attached to each draft so publishing carries them into the real item.
@@ -76,7 +76,8 @@ return static function (array $settings, PDO $pdo, array $params = []): void {
                 ':name' => (string) $draft['name'], ':desc' => (string) $draft['description'],
                 ':price' => (int) $draft['suggested_price_kobo'], ':range' => (string) $draft['price_range_label'],
                 ':cat' => (string) $draft['category_name'], ':imgs' => json_encode($attached, JSON_UNESCAPED_SLASHES),
-                ':now' => gmdate('c'),
+                ':created_at' => gmdate('c'),
+                ':updated_at' => gmdate('c'),
             ]);
         }
 

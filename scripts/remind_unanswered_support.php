@@ -32,10 +32,10 @@ $stmt = $pdo->prepare(
      WHERE t.channel = 'customer_merchant'
        AND t.status IN ('open', 'waiting_on_support')
        AND t.first_response_at IS NULL
-       AND t.created_at <= :cutoff
+       AND t.created_at <= :cutoff1
        AND (t.last_reminded_at IS NULL OR t.last_reminded_at <= :cutoff)"
 );
-$stmt->execute([':cutoff' => $cutoff]);
+$stmt->execute([':cutoff' => $cutoff, ':cutoff1' => $cutoff]);
 $rows = $stmt->fetchAll();
 
 $appUrl = rtrim((string) $settings['app_url'], '/');

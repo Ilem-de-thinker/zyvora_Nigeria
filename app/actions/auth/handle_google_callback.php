@@ -107,20 +107,22 @@ return static function (array $settings, PDO $pdo, array $params = []): void {
                 db_insert_ignore_keyword($pdo) . " INTO user_identities (user_id, provider, provider_sub, email, created_at)
                  VALUES (:uid, 'google', :sub, :email, :now)"
             )->execute([':uid' => (int) $user['id'], ':sub' => $sub, ':email' => $email, ':now' => $now]);
-            $pdo->prepare('UPDATE users SET email_verified_at = COALESCE(email_verified_at, :now), updated_at = :now WHERE id = :id')
-                ->execute([':now' => $now, ':id' => (int) $user['id']]);
+            $pdo->prepare('UPDATE users SET email_verified_at = COALESCE(email_verified_at, :email_verified_at), updated_at = :updated_at WHERE id = :id')
+                ->execute([':email_verified_at' => $now, ':updated_at' => $now, ':id' => (int) $user['id']]);
             write_audit_log($pdo, 'google_identity_linked', (int) $user['id'], null, 'user', (int) $user['id'], ['email' => $email]);
         } else {
             // 3. Create new verified merchant account and send to onboarding.
             $randomPass = password_hash(bin2hex(random_bytes(32)), PASSWORD_DEFAULT);
             $pdo->prepare(
                 "INSERT INTO users (name, email, password_hash, has_password, role, status, email_verified_at, created_at, updated_at)
-                 VALUES (:name, :email, :hash, 0, 'merchant', 'active', :now, :now, :now)"
+                 VALUES (:name, :email, :hash, 0, 'merchant', 'active', :email_verified_at, :created_at, :updated_at)"
             )->execute([
                 ':name' => mb_substr($displayName, 0, 120),
                 ':email' => $email,
                 ':hash' => $randomPass,
-                ':now' => $now,
+                ':email_verified_at' => $now,
+                ':created_at' => $now,
+                ':updated_at' => $now,
             ]);
             $newId = (int) $pdo->lastInsertId();
             $pdo->prepare(

@@ -47,13 +47,15 @@ return static function (array $settings, PDO $pdo, array $params = []): void {
         'SELECT p.*, c.name AS category_name, c.slug AS category_slug, c.parent_id AS category_parent_id
          FROM products p
          LEFT JOIN categories c ON c.id = p.category_id AND c.business_id = p.business_id
-         WHERE p.business_id = :business_id AND (p.slug = :slug OR LOWER(p.slug) = LOWER(:slug) OR (CAST(:id AS INTEGER) > 0 AND p.id = CAST(:id AS INTEGER)))
+         WHERE p.business_id = :business_id AND (p.slug = :slug OR LOWER(p.slug) = LOWER(:slug2) OR (CAST(:id AS INTEGER) > 0 AND p.id = CAST(:id2 AS INTEGER)))
          LIMIT 1'
     );
     $stmt->execute([
         ':business_id' => $businessId,
         ':slug' => $cleanProdSlug,
+        ':slug2' => $cleanProdSlug,
         ':id' => ctype_digit($cleanProdSlug) ? (int) $cleanProdSlug : 0,
+        ':id2' => ctype_digit($cleanProdSlug) ? (int) $cleanProdSlug : 0,
     ]);
     $product = $stmt->fetch();
 

@@ -43,8 +43,8 @@ return static function (array $settings, PDO $pdo, array $params = []): void {
         $resubmitCount = is_array($existing) ? ((int) ($existing['resubmit_count'] ?? 0) + 1) : 0;
         $pdo->prepare(
             "INSERT INTO kyc_submissions (business_id, document_type, document_path, status, current_step, resubmit_count, created_at, updated_at)
-             VALUES (:bid, 'nin', '', 'in_progress', 1, :rc, :now, :now)"
-        )->execute([':bid' => $businessId, ':rc' => $resubmitCount, ':now' => $now]);
+             VALUES (:bid, 'nin', '', 'in_progress', 1, :rc, :created_at, :updated_at)"
+        )->execute([':bid' => $businessId, ':rc' => $resubmitCount, ':created_at' => $now, ':updated_at' => $now]);
         $kycId = (int) $pdo->lastInsertId();
         $stmt->execute([':bid' => $businessId]);
         $existing = $stmt->fetch() ?: [];
@@ -235,10 +235,10 @@ return static function (array $settings, PDO $pdo, array $params = []): void {
 
     $pdo->prepare(
         "UPDATE kyc_submissions
-         SET status = 'submitted', consent_at = :now, submitted_at = :now, updated_at = :now,
+             SET status = 'submitted', consent_at = :consent_at, submitted_at = :submitted_at, updated_at = :updated_at,
              decision_message = :dm
          WHERE id = :id"
-    )->execute([':now' => $now, ':dm' => $providerNote !== '' ? $providerNote : null, ':id' => $kycId]);
+    )->execute([':consent_at' => $now, ':submitted_at' => $now, ':updated_at' => $now, ':dm' => $providerNote !== '' ? $providerNote : null, ':id' => $kycId]);
 
     $pdo->prepare("UPDATE businesses SET kyc_status = 'submitted', updated_at = :now WHERE id = :bid")
         ->execute([':now' => $now, ':bid' => $businessId]);

@@ -64,14 +64,15 @@ return static function (array $settings, PDO $pdo, array $params = []): void {
     } else {
         $pdo->prepare(
             'INSERT INTO service_variants (business_id, service_id, name, price_delta_kobo, duration_label, is_active, sort_order, created_at, updated_at)
-             VALUES (:bid, :sid, :name, :delta, :dur, 1, 0, :now, :now)'
+             VALUES (:bid, :sid, :name, :delta, :dur, 1, 0, :created_at, :updated_at)'
         )->execute([
             ':bid' => $businessId,
             ':sid' => $serviceId,
             ':name' => $name,
             ':delta' => $deltaKobo,
             ':dur' => $durationLabel !== '' ? $durationLabel : null,
-            ':now' => $now,
+            ':created_at' => $now,
+            ':updated_at' => $now,
         ]);
         $variantId = (int) $pdo->lastInsertId();
     }

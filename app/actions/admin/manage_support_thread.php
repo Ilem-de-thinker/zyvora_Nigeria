@@ -49,8 +49,8 @@ return static function (array $settings, PDO $pdo, array $params = []): void {
     } elseif ($op === 'merge') {
         $targetId = (int) ($_POST['merge_into_id'] ?? 0);
         if ($targetId > 0 && $targetId !== $threadId) {
-            $pdo->prepare("UPDATE support_threads SET merged_into_id = :tgt, status = 'closed', resolved_at = :now, updated_at = :now WHERE id = :id")
-                ->execute([':tgt' => $targetId, ':now' => $now, ':id' => $threadId]);
+            $pdo->prepare("UPDATE support_threads SET merged_into_id = :tgt, status = 'closed', resolved_at = :resolved_at, updated_at = :updated_at WHERE id = :id")
+                ->execute([':tgt' => $targetId, ':resolved_at' => $now, ':updated_at' => $now, ':id' => $threadId]);
             support_log_event($pdo, $threadId, 'admin', (int) $admin['id'], 'merged_into', ['target_thread_id' => $targetId]);
             set_flash_message('success', "Ticket merged into thread #{$targetId}.");
         }

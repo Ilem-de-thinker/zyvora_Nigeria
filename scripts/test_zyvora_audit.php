@@ -145,8 +145,8 @@ try {
     $check('Cross-merchant thread lookup returns empty (404)', $otherBizCheck->fetchColumn() === false);
 
     // Escalate thread into dispute & test retaliation block.
-    $pdo->prepare("INSERT INTO dispute_cases (thread_id, business_id, reason, status, outcome, retaliation_blocked, created_at, updated_at) VALUES (:tid, :bid, 'non_delivery', 'resolved', 'refund_buyer', 1, :now, :now)")
-        ->execute([':tid' => $tB['id'], ':bid' => $bizId, ':now' => gmdate('c')]);
+    $pdo->prepare("INSERT INTO dispute_cases (thread_id, business_id, reason, status, outcome, retaliation_blocked, created_at, updated_at) VALUES (:tid, :bid, 'non_delivery', 'resolved', 'refund_buyer', 1, :created_at, :updated_at)")
+        ->execute([':tid' => $tB['id'], ':bid' => $bizId, ':created_at' => gmdate('c'), ':updated_at' => gmdate('c')]);
     $retal = support_add_message($pdo, $settings, $tB['id'], 'merchant', $adminId, 'Merchant', 'Why did you report me?!');
     $check('Retaliation block stops merchant messaging after closed dispute', $retal['ok'] === false);
 

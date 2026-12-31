@@ -84,18 +84,19 @@ return static function (array $settings, PDO $pdo, array $params = []): void {
         $pdo->prepare(
             "UPDATE dispute_cases SET refund_status = :rs, refund_reference = :ref, refund_amount_kobo = :amt,
              admin_note = :note, outcome = 'refund_buyer', status = 'resolved', retaliation_blocked = 1,
-             resolved_by_admin_id = :aid, resolved_at = :now, updated_at = :now WHERE id = :id"
+             resolved_by_admin_id = :aid, resolved_at = :resolved_at, updated_at = :updated_at WHERE id = :id"
         )->execute([
             ':rs' => $refundStatus,
             ':ref' => $dbRef,
             ':amt' => $amountKobo,
             ':note' => $note,
             ':aid' => (int) $admin['id'],
-            ':now' => $now,
+            ':resolved_at' => $now,
+            ':updated_at' => $now,
             ':id' => $disputeId,
         ]);
-        $pdo->prepare("UPDATE support_threads SET status = 'resolved', resolved_at = :now, updated_at = :now WHERE id = :tid")
-            ->execute([':now' => $now, ':tid' => $tid]);
+        $pdo->prepare("UPDATE support_threads SET status = 'resolved', resolved_at = :resolved_at, updated_at = :updated_at WHERE id = :tid")
+            ->execute([':resolved_at' => $now, ':updated_at' => $now, ':tid' => $tid]);
         write_audit_log($pdo, 'dispute_refund_processed', (int) $admin['id'], $bizId, 'dispute', $disputeId, ['refund_status' => $refundStatus, 'amount_kobo' => $amountKobo, 'ref' => $dbRef]);
         support_add_message($pdo, $settings, $tid, 'admin', (int) $admin['id'], 'Zyvora NG Trust & Safety', $refundStatus === 'refunded_paystack' ? 'Refund has been initiated via Paystack. Note: ' . $note : 'Refund approved — queued for manual transfer tracking. Note: ' . $note, false);
         set_flash_message('success', $refundStatus === 'refunded_paystack' ? 'Paystack refund initiated.' : 'Refund marked for manual processing (no live Paystack key/reference).');
@@ -156,10 +157,10 @@ return static function (array $settings, PDO $pdo, array $params = []): void {
 
     $pdo->prepare(
         "UPDATE dispute_cases SET outcome = :out, status = 'resolved', admin_note = :note,
-         retaliation_blocked = :rb, resolved_by_admin_id = :aid, resolved_at = :now, updated_at = :now WHERE id = :id"
-    )->execute([':out' => $outcome, ':note' => $note, ':rb' => $retaliationBlock, ':aid' => (int) $admin['id'], ':now' => $now, ':id' => $disputeId]);
-    $pdo->prepare("UPDATE support_threads SET status = 'resolved', resolved_at = :now, updated_at = :now WHERE id = :tid")
-        ->execute([':now' => $now, ':tid' => $tid]);
+         retaliation_blocked = :rb, resolved_by_admin_id = :aid, resolved_at = :resolved_at, updated_at = :updated_at WHERE id = :id"
+    )->execute([':out' => $outcome, ':note' => $note, ':rb' => $retaliationBlock, ':aid' => (int) $admin['id'], ':resolved_at' => $now, ':updated_at' => $now, ':id' => $disputeId]);
+    $pdo->prepare("UPDATE support_threads SET status = 'resolved', resolved_at = :resolved_at, updated_at = :updated_at WHERE id = :tid")
+        ->execute([':resolved_at' => $now, ':updated_at' => $now, ':tid' => $tid]);
 
     support_add_message($pdo, $settings, $tid, 'admin', (int) $admin['id'], 'Zyvora NG Trust & Safety', 'Dispute decision: ' . str_replace('_', ' ', $outcome) . ($note !== '' ? ' — ' . $note : ''), false);
     write_audit_log($pdo, 'dispute_resolved', (int) $admin['id'], $bizId, 'dispute', $disputeId, ['outcome' => $outcome, 'retaliation_blocked' => $retaliationBlock]);

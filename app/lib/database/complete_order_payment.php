@@ -103,7 +103,7 @@ function complete_order_payment(
             $decProdStmt = $pdo->prepare(
                 "UPDATE products
                  SET stock_qty = CASE WHEN stock_qty IS NOT NULL THEN {$maxFn}(0, stock_qty - :qty) ELSE NULL END,
-                     is_available = CASE WHEN stock_qty IS NOT NULL AND (stock_qty - :qty) <= 0 THEN 0 ELSE is_available END,
+                     is_available = CASE WHEN stock_qty IS NOT NULL AND (stock_qty - :qty2) <= 0 THEN 0 ELSE is_available END,
                      updated_at = :now
                  WHERE id = :pid AND business_id = :bid"
             );
@@ -125,6 +125,7 @@ function complete_order_payment(
                 } elseif (!empty($item['product_id'])) {
                     $decProdStmt->execute([
                         ':qty' => $qty,
+                        ':qty2' => $qty,
                         ':now' => $now,
                         ':pid' => (int) $item['product_id'],
                         ':bid' => $businessId,

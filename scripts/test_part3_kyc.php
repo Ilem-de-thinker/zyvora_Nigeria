@@ -108,13 +108,13 @@ $assert($simHigh['level'] === 'high' && $simLow['level'] === 'low', 'Name simila
 // 8, 9, 10. Lifecycle: unapproved -> blocked, approve -> allowed, revoke -> immediately blocked + disabled
 $now = gmdate('c');
 $userEmail = 'kyctest_' . bin2hex(random_bytes(4)) . '@example.test';
-$pdo->prepare("INSERT INTO users (name, email, password_hash, role, status, created_at, updated_at) VALUES ('KYC Tester', :e, 'x', 'merchant', 'active', :n, :n)")
-    ->execute([':e' => $userEmail, ':n' => $now]);
+$pdo->prepare("INSERT INTO users (name, email, password_hash, role, status, created_at, updated_at) VALUES ('KYC Tester', :e, 'x', 'merchant', 'active', :n, :n2)")
+    ->execute([':e' => $userEmail, ':n' => $now, ':n2' => $now]);
 $uid = (int) $pdo->lastInsertId();
 $slug = 'kyc-test-' . bin2hex(random_bytes(4));
 $pdo->prepare("INSERT INTO businesses (user_id, type, name, slug, whatsapp_number, status, account_status, kyc_status, plan, online_payments_enabled, paystack_subaccount_code, created_at, updated_at)
-               VALUES (:u, 'store', 'KYC Test Store', :s, '2348000000000', 'active', 'active', 'not_started', 'starter', 0, '', :n, :n)")
-    ->execute([':u' => $uid, ':s' => $slug, ':n' => $now]);
+               VALUES (:u, 'store', 'KYC Test Store', :s, '2348000000000', 'active', 'active', 'not_started', 'starter', 0, '', :n, :n2)")
+    ->execute([':u' => $uid, ':s' => $slug, ':n' => $now, ':n2' => $now]);
 $bid = (int) $pdo->lastInsertId();
 
 try {
@@ -128,8 +128,8 @@ try {
 
     // Submit KYC row
     $pdo->prepare("INSERT INTO kyc_submissions (business_id, document_type, document_path, nin_ciphertext, nin_iv, nin_tag, nin_hmac, nin_last3, status, created_at, updated_at)
-                   VALUES (:b, 'nin', '', :c, :iv, :t, :h, :l3, 'submitted', :n, :n)")
-        ->execute([':b' => $bid, ':c' => $enc['ciphertext'], ':iv' => $enc['iv'], ':t' => $enc['tag'], ':h' => $enc['hmac'], ':l3' => $enc['last3'], ':n' => $now]);
+                   VALUES (:b, 'nin', '', :c, :iv, :t, :h, :l3, 'submitted', :n, :n2)")
+        ->execute([':b' => $bid, ':c' => $enc['ciphertext'], ':iv' => $enc['iv'], ':t' => $enc['tag'], ':h' => $enc['hmac'], ':l3' => $enc['last3'], ':n' => $now, ':n2' => $now]);
     $kid = (int) $pdo->lastInsertId();
 
     // Direct checkout HTTP blocked while unapproved

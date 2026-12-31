@@ -26,12 +26,12 @@ $assert = static function (bool $cond, string $label) use (&$passed, &$failed): 
 $now = gmdate('c');
 $email = 'e2e_' . bin2hex(random_bytes(4)) . '@example.test';
 $slug = 'e2e-starter-' . bin2hex(random_bytes(4));
-$pdo->prepare("INSERT INTO users (name, email, password_hash, role, status, created_at, updated_at) VALUES ('E2E Merchant', :e, 'x', 'merchant', 'active', :n, :n)")
-    ->execute([':e' => $email, ':n' => $now]);
+$pdo->prepare("INSERT INTO users (name, email, password_hash, role, status, created_at, updated_at) VALUES ('E2E Merchant', :e, 'x', 'merchant', 'active', :n, :n2)")
+    ->execute([':e' => $email, ':n' => $now, ':n2' => $now]);
 $uid = (int) $pdo->lastInsertId();
 $pdo->prepare("INSERT INTO businesses (user_id, type, name, slug, whatsapp_number, status, account_status, kyc_status, plan, online_payments_enabled, created_at, updated_at)
-               VALUES (:u, 'store', 'E2E Starter Shop', :s, '2348099998888', 'active', 'active', 'not_started', 'starter', 0, :n, :n)")
-    ->execute([':u' => $uid, ':s' => $slug, ':n' => $now]);
+               VALUES (:u, 'store', 'E2E Starter Shop', :s, '2348099998888', 'active', 'active', 'not_started', 'starter', 0, :n, :n2)")
+    ->execute([':u' => $uid, ':s' => $slug, ':n' => $now, ':n2' => $now]);
 $bid = (int) $pdo->lastInsertId();
 
 try {
@@ -46,8 +46,8 @@ try {
 
     // 2. Add product & verify WhatsApp ordering works while payments remain locked
     $pdo->prepare("INSERT INTO products (business_id, name, slug, price_kobo, is_available, hidden_by_plan, created_at, updated_at)
-                   VALUES (:b, 'Handwoven Bag', 'handwoven-bag', 1500000, 1, 0, :n, :n)")
-        ->execute([':b' => $bid, ':n' => $now]);
+                   VALUES (:b, 'Handwoven Bag', 'handwoven-bag', 1500000, 1, 0, :n, :n2)")
+        ->execute([':b' => $bid, ':n' => $now, ':n2' => $now]);
     $waLink = make_whatsapp_link('2348099998888', 'Hello, I want to order Handwoven Bag');
     $assert(str_starts_with($waLink, 'https://wa.me/2348099998888'), 'WhatsApp ordering link generated');
     $assert(!require_payments_allowed($pdo, $bid, true, true)['allowed'], 'Payments locked before KYC');
@@ -55,8 +55,8 @@ try {
     // 3. Submit KYC -> still locked until approved
     $enc = kyc_encrypt_nin($settings, '22334455667');
     $pdo->prepare("INSERT INTO kyc_submissions (business_id, document_type, document_path, nin_ciphertext, nin_iv, nin_tag, nin_hmac, nin_last3, status, consent_at, submitted_at, created_at, updated_at)
-                   VALUES (:b, 'nin', '', :c, :iv, :t, :h, :l3, 'submitted', :n, :n, :n, :n)")
-        ->execute([':b' => $bid, ':c' => $enc['ciphertext'], ':iv' => $enc['iv'], ':t' => $enc['tag'], ':h' => $enc['hmac'], ':l3' => $enc['last3'], ':n' => $now]);
+                   VALUES (:b, 'nin', '', :c, :iv, :t, :h, :l3, 'submitted', :n, :n2, :n3, :n4)")
+        ->execute([':b' => $bid, ':c' => $enc['ciphertext'], ':iv' => $enc['iv'], ':t' => $enc['tag'], ':h' => $enc['hmac'], ':l3' => $enc['last3'], ':n' => $now, ':n2' => $now, ':n3' => $now, ':n4' => $now]);
     $kid = (int) $pdo->lastInsertId();
     $pdo->prepare("UPDATE businesses SET kyc_status = 'submitted' WHERE id = :b")->execute([':b' => $bid]);
     $assert(!require_payments_allowed($pdo, $bid, false, false)['allowed'], 'Payments still locked while KYC submitted');

@@ -78,14 +78,15 @@ return static function (array $settings, PDO $pdo, array $params = []): void {
 
     $stmt = $pdo->prepare(
         "INSERT INTO ai_jobs (business_id, job_type, prompt_summary, payload_json, status, created_at, updated_at)
-         VALUES (:bid, :type, :summary, :payload, 'queued', :now, :now)"
+         VALUES (:bid, :type, :summary, :payload, 'queued', :created_at, :updated_at)"
     );
     $stmt->execute([
         ':bid' => $businessId,
         ':type' => 'draft_' . $itemType,
         ':summary' => $summary,
         ':payload' => json_encode($payload, JSON_UNESCAPED_SLASHES),
-        ':now' => $now,
+        ':created_at' => $now,
+        ':updated_at' => $now,
     ]);
 
     json_response(['ok' => true, 'job_id' => (int) $pdo->lastInsertId(), 'message' => 'AI job queued.'], 201);

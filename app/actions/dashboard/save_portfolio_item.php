@@ -80,11 +80,11 @@ return static function (array $settings, PDO $pdo, array $params = []): void {
     } else {
         $pdo->prepare(
             'INSERT INTO portfolio_items (business_id, title, description, image_path, client_name, completed_on, category, is_featured, sort_order, created_at, updated_at)
-             VALUES (:bid, :title, :desc, :img, :client, :date, :cat, :feat, 0, :now, :now)'
+             VALUES (:bid, :title, :desc, :img, :client, :date, :cat, :feat, 0, :created_at, :updated_at)'
         )->execute([
             ':bid' => $businessId, ':title' => $title, ':desc' => $desc !== '' ? $desc : null, ':img' => $imagePath,
             ':client' => $client !== '' ? $client : null, ':date' => $completed !== '' ? $completed : null,
-            ':cat' => $category !== '' ? $category : null, ':feat' => $featured, ':now' => $now,
+            ':cat' => $category !== '' ? $category : null, ':feat' => $featured, ':created_at' => $now, ':updated_at' => $now,
         ]);
     }
 

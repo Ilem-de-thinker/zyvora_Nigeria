@@ -35,8 +35,8 @@ return static function (array $settings, PDO $pdo, array $params = []): void {
     $now = gmdate('c');
     $pdo->prepare(
         "INSERT INTO ai_jobs (business_id, job_type, prompt_summary, payload_json, status, created_at, updated_at)
-         VALUES (:bid, 'auto_categories', 'AI category regrouping', '{}', 'queued', :now, :now)"
-    )->execute([':bid' => $businessId, ':now' => $now]);
+         VALUES (:bid, 'auto_categories', 'AI category regrouping', '{}', 'queued', :created_at, :updated_at)"
+    )->execute([':bid' => $businessId, ':created_at' => $now, ':updated_at' => $now]);
 
     json_response(['ok' => true, 'job_id' => (int) $pdo->lastInsertId(), 'message' => 'Auto-category job queued.'], 201);
 };

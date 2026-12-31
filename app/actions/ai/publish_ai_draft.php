@@ -64,18 +64,18 @@ return static function (array $settings, PDO $pdo, array $params = []): void {
             if ($foundCat !== false) {
                 $categoryId = (int) $foundCat;
             } else {
-                $pdo->prepare('INSERT INTO categories (business_id, name, slug, sort_order, created_at, updated_at) VALUES (:bid, :name, :slug, 0, :now, :now)')
-                    ->execute([':bid' => $businessId, ':name' => $categoryName, ':slug' => make_slug($categoryName), ':now' => $now]);
+                $pdo->prepare('INSERT INTO categories (business_id, name, slug, sort_order, created_at, updated_at) VALUES (:bid, :name, :slug, 0, :created_at, :updated_at)')
+                    ->execute([':bid' => $businessId, ':name' => $categoryName, ':slug' => make_slug($categoryName), ':created_at' => $now, ':updated_at' => $now]);
                 $categoryId = (int) $pdo->lastInsertId();
             }
         }
 
         $pdo->prepare(
             'INSERT INTO products (business_id, category_id, name, slug, description, price_kobo, is_available, is_featured, sort_order, created_at, updated_at)
-             VALUES (:bid, :cid, :name, :slug, :desc, :price, 1, 0, 0, :now, :now)'
+             VALUES (:bid, :cid, :name, :slug, :desc, :price, 1, 0, 0, :created_at, :updated_at)'
         )->execute([
             ':bid' => $businessId, ':cid' => $categoryId, ':name' => $name,
-            ':slug' => $slug, ':desc' => $description, ':price' => $priceKobo, ':now' => $now,
+            ':slug' => $slug, ':desc' => $description, ':price' => $priceKobo, ':created_at' => $now, ':updated_at' => $now,
         ]);
         $productId = (int) $pdo->lastInsertId();
 
@@ -108,12 +108,12 @@ return static function (array $settings, PDO $pdo, array $params = []): void {
 
         $pdo->prepare(
             'INSERT INTO services (business_id, name, slug, description, price_kobo, price_label, image_path, is_featured, is_active, sort_order, created_at, updated_at)
-             VALUES (:bid, :name, :slug, :desc, :price, :label, :img, 0, 1, 0, :now, :now)'
+             VALUES (:bid, :name, :slug, :desc, :price, :label, :img, 0, 1, 0, :created_at, :updated_at)'
         )->execute([
             ':bid' => $businessId, ':name' => $name, ':slug' => $slug, ':desc' => $description,
             ':price' => $priceKobo > 0 ? $priceKobo : null,
             ':label' => $priceKobo > 0 ? null : 'Ask for a quote',
-            ':img' => $serviceImgPath, ':now' => $now,
+            ':img' => $serviceImgPath, ':created_at' => $now, ':updated_at' => $now,
         ]);
     }
 

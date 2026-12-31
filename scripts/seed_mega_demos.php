@@ -57,11 +57,11 @@ function upsert_demo_business(PDO $pdo, int $ownerId, array $data, array $pageSe
     $psCheck = $pdo->prepare('SELECT business_id FROM page_settings WHERE business_id = :bid LIMIT 1');
     $psCheck->execute([':bid' => $bid]);
     if ($psCheck->fetchColumn()) {
-        $pdo->prepare('UPDATE page_settings SET draft_json = :j, published_json = :j, revision = revision + 1, updated_at = :now, published_at = :now WHERE business_id = :bid')
-            ->execute([':j' => $json, ':now' => $now, ':bid' => $bid]);
+        $pdo->prepare('UPDATE page_settings SET draft_json = :j, published_json = :j2, revision = revision + 1, updated_at = :updated_at, published_at = :published_at WHERE business_id = :bid')
+            ->execute([':j' => $json, ':j2' => $json, ':updated_at' => $now, ':published_at' => $now, ':bid' => $bid]);
     } else {
-        $pdo->prepare('INSERT INTO page_settings (business_id, draft_json, published_json, revision, updated_at, published_at) VALUES (:bid, :j, :j, 1, :now, :now)')
-            ->execute([':bid' => $bid, ':j' => $json, ':now' => $now]);
+        $pdo->prepare('INSERT INTO page_settings (business_id, draft_json, published_json, revision, updated_at, published_at) VALUES (:bid, :j, :j2, 1, :updated_at, :published_at)')
+            ->execute([':bid' => $bid, ':j' => $json, ':j2' => $json, ':updated_at' => $now, ':published_at' => $now]);
     }
     return $bid;
 }

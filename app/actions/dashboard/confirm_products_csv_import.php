@@ -41,11 +41,11 @@ return static function (array $settings, PDO $pdo, array $params = []): void {
     $rows = array_slice((array) $preview['rows'], 0, $remaining);
     $now = gmdate('c');
     $catFind = $pdo->prepare('SELECT id FROM categories WHERE business_id = :bid AND lower(name) = lower(:name) LIMIT 1');
-    $catIns = $pdo->prepare('INSERT INTO categories (business_id, name, slug, sort_order, created_at, updated_at) VALUES (:bid, :name, :slug, 0, :now, :now)');
+    $catIns = $pdo->prepare('INSERT INTO categories (business_id, name, slug, sort_order, created_at, updated_at) VALUES (:bid, :name, :slug, 0, :created_at, :updated_at)');
     $slugCheck = $pdo->prepare('SELECT COUNT(*) FROM products WHERE business_id = :bid AND slug = :slug');
     $prodIns = $pdo->prepare(
         'INSERT INTO products (business_id, category_id, name, slug, description, price_kobo, compare_at_kobo, is_available, is_featured, variants_text, stock_qty, created_at, updated_at)
-         VALUES (:bid, :cid, :name, :slug, :desc, :price, :compare, :avail, :feat, :variants, :stock, :now, :now)'
+         VALUES (:bid, :cid, :name, :slug, :desc, :price, :compare, :avail, :feat, :variants, :stock, :created_at, :updated_at)'
     );
 
     $imported = 0;
@@ -61,7 +61,7 @@ return static function (array $settings, PDO $pdo, array $params = []): void {
                     $categoryId = (int) $cid;
                 } else {
                     $catSlug = make_slug($catName)['slug'] ?: 'category-' . bin2hex(random_bytes(2));
-                    $catIns->execute([':bid' => $businessId, ':name' => $catName, ':slug' => $catSlug . '-' . random_int(10, 99), ':now' => $now]);
+                    $catIns->execute([':bid' => $businessId, ':name' => $catName, ':slug' => $catSlug . '-' . random_int(10, 99), ':created_at' => $now, ':updated_at' => $now]);
                     $categoryId = (int) $pdo->lastInsertId();
                 }
             }
@@ -85,7 +85,8 @@ return static function (array $settings, PDO $pdo, array $params = []): void {
                 ':feat' => (int) ($row['is_featured'] ?? 0),
                 ':variants' => (string) ($row['variants_text'] ?? ''),
                 ':stock' => $row['stock_qty'] !== null ? (int) $row['stock_qty'] : null,
-                ':now' => $now,
+                ':created_at' => $now,
+                ':updated_at' => $now,
             ]);
             $imported++;
         }

@@ -92,13 +92,13 @@ return static function (array $settings, PDO $pdo, array $params = []): void {
         }
         $ins = $pdo->prepare(
             'INSERT INTO products (business_id, category_id, name, slug, description, price_kobo, compare_at_kobo, variants_text, stock_qty, is_available, is_featured, sort_order, created_at, updated_at)
-             VALUES (:bid, :cat, :name, :slug, :desc, :price, :compare, :variants, :stock, :avail, :feat, 0, :now, :now)'
+             VALUES (:bid, :cat, :name, :slug, :desc, :price, :compare, :variants, :stock, :avail, :feat, 0, :created_at, :updated_at)'
         );
         $ins->execute([
             ':bid' => $businessId, ':cat' => $categoryId > 0 ? $categoryId : null, ':name' => $name,
             ':slug' => $slug, ':desc' => $description, ':price' => $priceKobo, ':compare' => $compareKobo,
             ':variants' => $variantsText !== '' ? $variantsText : null, ':stock' => $stockQty,
-            ':avail' => $isAvailable, ':feat' => $isFeatured, ':now' => $now,
+            ':avail' => $isAvailable, ':feat' => $isFeatured, ':created_at' => $now, ':updated_at' => $now,
         ]);
         $productId = (int) $pdo->lastInsertId();
 
@@ -110,12 +110,12 @@ return static function (array $settings, PDO $pdo, array $params = []): void {
             if ($parsedOpts !== []) {
                 $vIns = $pdo->prepare(
                     'INSERT INTO product_variants (business_id, product_id, name, price_delta_kobo, stock_qty, is_active, sort_order, created_at, updated_at)
-                     VALUES (:bid, :pid, :name, 0, :stock, 1, :sort, :now, :now)'
+                     VALUES (:bid, :pid, :name, 0, :stock, 1, :sort, :created_at, :updated_at)'
                 );
                 foreach (array_slice($parsedOpts, 0, 20) as $vIdx => $optName) {
                     $vIns->execute([
                         ':bid' => $businessId, ':pid' => $productId, ':name' => $optName,
-                        ':stock' => $stockQty, ':sort' => $vIdx + 1, ':now' => $now,
+                        ':stock' => $stockQty, ':sort' => $vIdx + 1, ':created_at' => $now, ':updated_at' => $now,
                     ]);
                 }
             }

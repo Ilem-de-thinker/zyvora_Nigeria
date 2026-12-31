@@ -45,7 +45,7 @@ return static function (array $settings, PDO $pdo, array $params = []): void {
     $now = gmdate('c');
     $pdo->prepare(
         'INSERT INTO ai_jobs (business_id, job_type, prompt_summary, result_text, status, error_message, created_at, updated_at)
-         VALUES (:bid, :type, :summary, :res, :status, :err, :now, :now)'
+         VALUES (:bid, :type, :summary, :res, :status, :err, :created_at, :updated_at)'
     )->execute([
         ':bid' => $businessId,
         ':type' => $task . '_' . $itemType,
@@ -53,7 +53,8 @@ return static function (array $settings, PDO $pdo, array $params = []): void {
         ':res' => $res['ok'] ? mb_substr($res['description'], 0, 2000) : null,
         ':status' => $res['ok'] ? 'completed' : 'failed',
         ':err' => $res['ok'] ? null : ($res['error'] ?? 'Failed'),
-        ':now' => $now,
+        ':created_at' => $now,
+        ':updated_at' => $now,
     ]);
 
     if (!$res['ok']) {

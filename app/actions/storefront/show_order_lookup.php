@@ -45,10 +45,10 @@ return static function (array $settings, PDO $pdo, array $params = []): void {
                 $stmt = $pdo->prepare(
                     'SELECT order_number, status_token, status, total_kobo, created_at, delivery_method
                      FROM orders
-                     WHERE business_id = :bid AND (LOWER(buyer_email) = :email OR (:phone != "" AND buyer_phone = :phone))
+                     WHERE business_id = :bid AND (LOWER(buyer_email) = :email OR (:phone_present != "" AND buyer_phone = :phone))
                      ORDER BY id DESC LIMIT 10'
                 );
-                $stmt->execute([':bid' => $bid, ':email' => $email, ':phone' => $normPhone]);
+                $stmt->execute([':bid' => $bid, ':email' => $email, ':phone_present' => $normPhone !== '' ? $normPhone : '', ':phone' => $normPhone]);
                 $orders = $stmt->fetchAll() ?: [];
                 if ($orders === []) {
                     $error = 'No orders matched those details in this store.';

@@ -218,8 +218,7 @@ return static function (array $settings, PDO $pdo, array $params = []): void {
                 :dcode, :dkobo,
                 :isgift, :gwfee, :gnote, :grname, :grphone, :graddr,
                 :sub, :fee, :share, :total,
-                :bps, :subacc, 'pending', :now, :now
-            )"
+                 :bps, :subacc, 'pending', :created_at, :updated_at"
         )->execute([
             ':bid' => $businessId, ':ord' => $orderNumber, ':tok' => $statusToken, ':ref' => $reference,
             ':bname' => $buyerName, ':bphone' => $buyerPhone, ':bemail' => $buyerEmail,
@@ -231,7 +230,7 @@ return static function (array $settings, PDO $pdo, array $params = []): void {
             ':grphone' => $giftRecipientPhone !== '' ? $giftRecipientPhone : null,
             ':graddr' => $giftRecipientAddress !== '' ? $giftRecipientAddress : null,
             ':sub' => $subtotalKobo, ':fee' => $split['platform_fee_kobo'], ':share' => $split['merchant_share_kobo'],
-            ':total' => $totalKobo, ':bps' => $split['fee_bps'], ':subacc' => $subaccountCode, ':now' => $now,
+            ':total' => $totalKobo, ':bps' => $split['fee_bps'], ':subacc' => $subaccountCode, ':created_at' => $now, ':updated_at' => $now,
         ]);
         $orderId = (int) $pdo->lastInsertId();
 

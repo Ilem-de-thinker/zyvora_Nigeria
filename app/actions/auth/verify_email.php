@@ -41,8 +41,8 @@ return static function (array $settings, PDO $pdo, array $params = []): void {
     try {
         $pdo->prepare('UPDATE email_verifications SET used_at = :now WHERE id = :id AND used_at IS NULL')
             ->execute([':now' => $now, ':id' => (int) $row['id']]);
-        $pdo->prepare('UPDATE users SET email_verified_at = :now, updated_at = :now WHERE id = :uid')
-            ->execute([':now' => $now, ':uid' => $userId]);
+        $pdo->prepare('UPDATE users SET email_verified_at = :email_verified_at, updated_at = :updated_at WHERE id = :uid')
+            ->execute([':email_verified_at' => $now, ':updated_at' => $now, ':uid' => $userId]);
         $pdo->prepare("UPDATE businesses SET status = 'active', account_status = 'active', updated_at = :now WHERE user_id = :uid AND status = 'draft'")
             ->execute([':now' => $now, ':uid' => $userId]);
         $pdo->commit();

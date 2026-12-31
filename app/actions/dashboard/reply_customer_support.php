@@ -19,8 +19,8 @@ return static function (array $settings, PDO $pdo, array $params = []): void {
         $body = trim((string) ($_POST['canned_body'] ?? ''));
         if ($title !== '' && $body !== '') {
             $now = gmdate('c');
-            $pdo->prepare("INSERT INTO canned_replies (scope, business_id, title, body, created_at, updated_at) VALUES ('merchant', :bid, :t, :b, :now, :now)")
-                ->execute([':bid' => $bizId, ':t' => mb_substr($title, 0, 80), ':b' => mb_substr($body, 0, 1500), ':now' => $now]);
+            $pdo->prepare("INSERT INTO canned_replies (scope, business_id, title, body, created_at, updated_at) VALUES ('merchant', :bid, :t, :b, :created_at, :updated_at)")
+                ->execute([':bid' => $bizId, ':t' => mb_substr($title, 0, 80), ':b' => mb_substr($body, 0, 1500), ':created_at' => $now, ':updated_at' => $now]);
             set_flash_message('success', 'Saved canned reply.');
         }
         redirect_to('/dashboard/customer-support');
@@ -37,8 +37,8 @@ return static function (array $settings, PDO $pdo, array $params = []): void {
 
     $now = gmdate('c');
     if ($action === 'mark_resolved') {
-        $pdo->prepare("UPDATE support_threads SET status = 'resolved', resolved_at = :now, updated_at = :now WHERE id = :id")
-            ->execute([':now' => $now, ':id' => $threadId]);
+        $pdo->prepare("UPDATE support_threads SET status = 'resolved', resolved_at = :resolved_at, updated_at = :updated_at WHERE id = :id")
+            ->execute([':resolved_at' => $now, ':updated_at' => $now, ':id' => $threadId]);
         support_log_event($pdo, $threadId, 'merchant', (int) $user['id'], 'status_resolved', []);
         set_flash_message('success', 'Conversation marked as resolved.');
         redirect_to('/dashboard/customer-support?thread=' . $threadId);

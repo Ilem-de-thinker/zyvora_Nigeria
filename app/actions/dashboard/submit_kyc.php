@@ -44,10 +44,10 @@ return static function (array $settings, PDO $pdo, array $params = []): void {
     $now = gmdate('c');
     $pdo->prepare(
         'INSERT INTO kyc_submissions (business_id, document_type, id_number, document_path, status, created_at, updated_at)
-         VALUES (:bid, :type, :num, :path, :status, :now, :now)'
+         VALUES (:bid, :type, :num, :path, :status, :created_at, :updated_at)'
     )->execute([
         ':bid' => (int) $business['id'], ':type' => $docType, ':num' => $idNumber,
-        ':path' => 'kyc/' . $saved['filename'], ':status' => 'pending', ':now' => $now,
+        ':path' => 'kyc/' . $saved['filename'], ':status' => 'pending', ':created_at' => $now, ':updated_at' => $now,
     ]);
 
     set_flash_message('success', 'KYC submitted and pending review.');

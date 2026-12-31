@@ -48,7 +48,7 @@ return static function (array $settings, PDO $pdo, array $params = []): void {
     $now = gmdate('c');
     $insert = $pdo->prepare(
         "INSERT INTO subscriptions (business_id, plan_id, billing_cycle, amount_kobo, status, paystack_reference, created_at, updated_at)
-         VALUES (:bid, :pid, :cycle, :amount, 'pending', :ref, :now, :now)"
+         VALUES (:bid, :pid, :cycle, :amount, 'pending', :ref, :created_at, :updated_at)"
     );
     $insert->execute([
         ':bid' => (int) $business['id'],
@@ -56,7 +56,8 @@ return static function (array $settings, PDO $pdo, array $params = []): void {
         ':cycle' => $cycle,
         ':amount' => $amountKobo,
         ':ref' => $reference,
-        ':now' => $now,
+        ':created_at' => $now,
+        ':updated_at' => $now,
     ]);
     $subId = (int) $pdo->lastInsertId();
 

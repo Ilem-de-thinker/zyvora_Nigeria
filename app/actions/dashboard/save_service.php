@@ -95,13 +95,13 @@ return static function (array $settings, PDO $pdo, array $params = []): void {
         }
         $ins = $pdo->prepare(
             'INSERT INTO services (business_id, name, slug, description, price_kobo, price_label, duration_label, image_path, is_featured, is_active, sort_order, created_at, updated_at)
-             VALUES (:bid, :name, :slug, :desc, :price, :label, :dur, :img, :feat, :active, 0, :now, :now)'
+             VALUES (:bid, :name, :slug, :desc, :price, :label, :dur, :img, :feat, :active, 0, :created_at, :updated_at)'
         );
         $ins->execute([
             ':bid' => $businessId, ':name' => $name, ':slug' => $slug, ':desc' => $description,
             ':price' => $priceKobo, ':label' => $priceLabel !== '' ? $priceLabel : null,
             ':dur' => $duration !== '' ? $duration : null, ':img' => $imagePath,
-            ':feat' => $isFeatured, ':active' => $isActive, ':now' => $now,
+            ':feat' => $isFeatured, ':active' => $isActive, ':created_at' => $now, ':updated_at' => $now,
         ]);
     }
 

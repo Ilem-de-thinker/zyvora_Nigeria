@@ -50,8 +50,8 @@ return static function (array $settings, PDO $pdo, array $params = []): void {
         }
         $pdo->prepare(
             'INSERT INTO categories (business_id, name, slug, sort_order, created_at, updated_at)
-             VALUES (:bid, :name, :slug, :sort, :now, :now)'
-        )->execute([':bid' => $businessId, ':name' => $name, ':slug' => $slug, ':sort' => $sortOrder, ':now' => $now]);
+             VALUES (:bid, :name, :slug, :sort, :created_at, :updated_at)'
+        )->execute([':bid' => $businessId, ':name' => $name, ':slug' => $slug, ':sort' => $sortOrder, ':created_at' => $now, ':updated_at' => $now]);
     }
 
     set_flash_message('success', 'Category saved.');

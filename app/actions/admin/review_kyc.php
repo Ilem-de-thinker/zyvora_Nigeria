@@ -50,14 +50,15 @@ return static function (array $settings, PDO $pdo, array $params = []): void {
     $pdo->prepare(
         'UPDATE kyc_submissions
          SET status = :status, reviewer_note = :note, admin_checklist_json = :chk,
-             reviewed_by = :by, reviewed_at = :now, updated_at = :now
+             reviewed_by = :by, reviewed_at = :reviewed_at, updated_at = :updated_at
          WHERE id = :id'
     )->execute([
         ':status' => $status,
         ':note' => $note !== '' ? $note : null,
         ':chk' => json_encode($cleanChecklist),
         ':by' => (int) $admin['id'],
-        ':now' => $now,
+        ':reviewed_at' => $now,
+        ':updated_at' => $now,
         ':id' => $kycId,
     ]);
 

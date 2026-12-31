@@ -34,7 +34,7 @@ return static function (array $settings, PDO $pdo, array $params = []): void {
     $updatedProducts = 0;
 
     $findCat = $pdo->prepare('SELECT id FROM categories WHERE business_id = :bid AND LOWER(name) = LOWER(:name) LIMIT 1');
-    $insCat = $pdo->prepare('INSERT INTO categories (business_id, name, slug, sort_order, created_at, updated_at) VALUES (:bid, :name, :slug, :sort, :now, :now)');
+    $insCat = $pdo->prepare('INSERT INTO categories (business_id, name, slug, sort_order, created_at, updated_at) VALUES (:bid, :name, :slug, :sort, :created_at, :updated_at)');
     $updProd = $pdo->prepare('UPDATE products SET category_id = :cid, updated_at = :now WHERE id = :pid AND business_id = :bid');
 
     foreach ($groups as $idx => $group) {
@@ -45,7 +45,7 @@ return static function (array $settings, PDO $pdo, array $params = []): void {
         $findCat->execute([':bid' => $businessId, ':name' => $name]);
         $catId = $findCat->fetchColumn();
         if ($catId === false) {
-            $insCat->execute([':bid' => $businessId, ':name' => $name, ':slug' => make_slug($name), ':sort' => $idx, ':now' => $now]);
+            $insCat->execute([':bid' => $businessId, ':name' => $name, ':slug' => make_slug($name), ':sort' => $idx, ':created_at' => $now, ':updated_at' => $now]);
             $catId = (int) $pdo->lastInsertId();
         } else {
             $catId = (int) $catId;
