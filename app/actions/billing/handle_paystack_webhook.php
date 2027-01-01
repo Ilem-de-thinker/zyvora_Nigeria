@@ -15,13 +15,20 @@ return static function (array $settings, PDO $pdo, array $params = []): void {
     $rawBody = (string) file_get_contents('php://input');
 
     if ($secretKey === '' || $signature === '' || $rawBody === '') {
+        write_log((string) $settings['paths']['logs'], 'warning', 'Rejected Paystack webhook: missing secret/signature/body', [
+            'ip' => (string) ($_SERVER['REMOTE_ADDR'] ?? ''),
+            'has_secret' => $secretKey !== '',
+        ]);
         json_response(['ok' => false, 'error' => 'Invalid signature.'], 401);
         return;
     }
 
-    $expected = hash_hmac('sha512', $rawBody, $secretKey);
+$expected = hash_hmac('sha512', $rawBody, $secretKey);
     if (!hash_equals($expected, $signature)) {
-        write_log((string) $settings['paths']['logs'], 'warning', 'Rejected Paystack webhook with invalid signature');
+        write_log((string) $settings['paths']['logs'], 'warning', 'Rejected Paystack webhook with invalid signature', [
+            'ip' => (string) ($_SERVER['REMOTE_ADDR'] ?? ''),
+            'content_type' => (string) ($_SERVER['CONTENT_TYPE'] ?? ''),
+        ]);
         json_response(['ok' => false, 'error' => 'Invalid signature.'], 401);
         return;
     }
@@ -51,38 +58,44 @@ return static function (array $settings, PDO $pdo, array $params = []): void {
         if ($isOrderRef) {
             $result = complete_order_payment($pdo, $settings, $reference, $event, $paidKobo);
             if ($result['duplicate']) {
+                write_log((string) $settings['paths']['logs'], 'info', 'Paystack webhook duplicate order (ignored)', ['event' => $event, 'reference' => $reference]);
                 json_response(['ok' => true, 'status' => 'duplicate_ignored'], 200);
                 return;
             }
             if (!$result['ok']) {
                 write_log((string) $settings['paths']['logs'], 'warning', 'Paystack webhook did not complete order', [
                     'event' => $event,
+                    'reference' => $reference,
                     'reason' => $result['reason'],
                 ]);
                 json_response(['ok' => true, 'status' => 'ignored'], 200);
                 return;
             }
+            write_log((string) $settings['paths']['logs'], 'info', 'Paystack webhook completed order', ['event' => $event, 'reference' => $reference, 'amount_kobo' => $paidKobo]);
             json_response(['ok' => true, 'status' => 'order_paid'], 200);
             return;
         }
 
         $result = activate_subscription($pdo, $reference, $event, $paidKobo, $subCode);
         if ($result['duplicate']) {
+            write_log((string) $settings['paths']['logs'], 'info', 'Paystack webhook duplicate subscription (ignored)', ['event' => $event, 'reference' => $reference]);
             json_response(['ok' => true, 'status' => 'duplicate_ignored'], 200);
             return;
         }
         if (!$result['ok']) {
             write_log((string) $settings['paths']['logs'], 'warning', 'Paystack webhook did not activate subscription', [
                 'event' => $event,
+                'reference' => $reference,
                 'reason' => $result['reason'],
             ]);
             json_response(['ok' => true, 'status' => 'ignored'], 200);
             return;
         }
 
+        write_log((string) $settings['paths']['logs'], 'info', 'Paystack webhook activated subscription', ['event' => $event, 'reference' => $reference, 'amount_kobo' => $paidKobo]);
         json_response(['ok' => true, 'status' => 'activated'], 200);
         return;
     }
 
-    json_response(['ok' => true, 'status' => 'event_ignored'], 200);
+    write_log((string) $settings['paths']['logs'], 'info', 'Paystack webhook ignored event', ['event' => $event]);
 };
