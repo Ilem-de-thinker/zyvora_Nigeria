@@ -26,6 +26,7 @@ return static function (string $basePath): array {
         ['GET', '/pricing', $actions . '/marketing/show_pricing.php'],
         ['GET', '/examples', $actions . '/marketing/show_examples.php'],
         ['GET', '/explore', $actions . '/marketing/show_explore.php'],
+        ['GET', '/sitemap.xml', $actions . '/sitemap/show_sitemap.php'],
         ['GET', '/about', $actions . '/marketing/show_about.php'],
         ['GET', '/contact', $actions . '/marketing/show_contact.php'],
         ['POST', '/contact', $actions . '/marketing/submit_contact.php'],
