@@ -17,7 +17,7 @@ return static function (array $settings, PDO $pdo, array $params = []): void {
     }
 
     $ip = (string) ($_SERVER['REMOTE_ADDR'] ?? 'unknown');
-    if (!check_rate_limit($pdo, 'explore_ai:' . $ip, 10, 600)) {
+    if (!check_rate_limit($pdo, 'explore_ai', $ip, 10, 600)) {
         set_flash_message('warning', 'Too many search requests. Please try again in a few minutes.');
         redirect_to('/explore');
     }
