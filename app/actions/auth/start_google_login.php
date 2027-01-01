@@ -22,5 +22,5 @@ return static function (array $settings, PDO $pdo, array $params = []): void {
     }
 
     $flow = google_begin_oauth_flow($settings);
-    redirect_to($flow['url']);
+    redirect_to($flow['url'], 302, true);
 };
