@@ -50,7 +50,7 @@ function resize_image(
     }
 
     $dir = rtrim($targetDir, '/');
-    if (!is_dir($dir) && !mkdir($dir, 0750, true) && !is_dir($dir)) {
+    if (!is_dir($dir) && !mkdir($dir, 0755, true) && !is_dir($dir)) {
         return ['ok' => false, 'filename' => null, 'error' => 'Upload folder is not available.'];
     }
 

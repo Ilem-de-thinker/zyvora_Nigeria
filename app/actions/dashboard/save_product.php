@@ -151,6 +151,8 @@ return static function (array $settings, PDO $pdo, array $params = []): void {
                     ':bid' => $businessId, ':pid' => $productId, ':path' => '/uploads/products/' . $saved['filename'],
                     ':alt' => $name, ':sort' => $nextSort, ':now' => $now,
                 ]);
+            } elseif (!empty($saved['error'])) {
+                set_flash_message('warning', 'Image upload failed: ' . (string) $saved['error']);
             }
         }
         if ($skippedForLimit) {
