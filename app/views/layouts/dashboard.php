@@ -123,7 +123,7 @@ $itemsIcon = $isStore ? 'bi-box-seam' : 'bi-briefcase';
         <?php endif; ?>
 
         <main class="mp-dash-content">
-            <?php if (isset($user['email_verified_at']) && $user['email_verified_at'] === null && (string) ($user['role'] ?? '') === 'merchant'): ?>
+            <?php if (!empty($user) && empty($user['email_verified_at']) && (string) ($user['role'] ?? '') === 'merchant'): ?>
                 <div class="alert alert-info d-flex flex-column flex-sm-row align-items-sm-center justify-content-between gap-2 mb-4" role="status">
                     <div>
                         <i class="bi bi-envelope-check me-1" aria-hidden="true"></i><strong>Confirm your email address.</strong> Your store is live, and verifying <strong><?= $this->esc((string) ($user['email'] ?? '')) ?></strong> keeps your account and order alerts protected.
