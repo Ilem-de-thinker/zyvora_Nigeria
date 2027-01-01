@@ -15,7 +15,8 @@ $animLevel = (string) ($theme['animation_level'] ?? $style['animation_level'] ??
 $navServices = is_array($services ?? null) ? array_slice($services, 0, 8) : [];
 $sfContent = get_storefront_content($business);
 $labels = get_storefront_wording($business, get_storefront_i18n(resolve_storefront_lang($business)));
-$currencySym = trim((string) ($business['currency_symbol'] ?? '₦')) !== '' ? (string) $business['currency_symbol'] : '₦';
+$rawCurrency = $business['currency_symbol'] ?? '₦';
+$currencySym = trim((string) $rawCurrency) !== '' ? (string) $rawCurrency : '₦';
 $showPoweredBy = should_show_powered_by($business);
 $csrf = $_SESSION['csrf_token'] ?? '';
 ?>

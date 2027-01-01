@@ -67,7 +67,7 @@ ob_start();
         <?php endif; ?>
       </div>
     <?php elseif ($mode === 'policies'): ?>
-      <?php $currencySym = trim((string) ($business['currency_symbol'] ?? '₦')) !== '' ? (string) $business['currency_symbol'] : '₦'; ?>
+      <?php $rawCurrency = $business['currency_symbol'] ?? '₦'; $currencySym = trim((string) $rawCurrency) !== '' ? (string) $rawCurrency : '₦'; ?>
       <div class="sf-box" style="display:grid;gap:14px;line-height:1.7;">
         <div><strong>Privacy &amp; order handling</strong><p class="sf-muted">Your contact and delivery details are used to fulfil your order.</p></div>
         <div><strong>Pricing &amp; currency</strong><p class="sf-muted">Prices are displayed in <?= escape_html($currencySym) ?>. Totals and discounts are verified at checkout.</p></div>
