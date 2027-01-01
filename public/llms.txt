@@ -1,0 +1,9 @@
+# Zyvora Nigeria
+Zyvora is a Nigerian marketplace for local stores and service businesses.
+
+## Key pages
+- Explore: https://zyvora.com.ng/explore
+- Pricing: https://zyvora.com.ng/pricing
+- Help: https://zyvora.com.ng/help
+- Privacy: https://zyvora.com.ng/privacy
+- Terms: https://zyvora.com.ng/terms
