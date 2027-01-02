@@ -31,10 +31,11 @@ $layoutCsrf = isset($csrfToken) && is_string($csrfToken) && $csrfToken !== ''
     <?php if (!empty($seoDescription)): ?>
         <meta name="twitter:description" content="<?= $this->esc((string) $seoDescription) ?>">
     <?php endif; ?>
-    <?php if (!empty($canonicalUrl)): ?>
-        <link rel="canonical" href="<?= $this->esc((string) $canonicalUrl) ?>">
-        <meta property="og:url" content="<?= $this->esc((string) $canonicalUrl) ?>">
-    <?php endif; ?>
+    <?php
+        $canonical = !empty($canonicalUrl) ? (string) $canonicalUrl : ('https://' . ($_SERVER['HTTP_HOST'] ?? 'zyvora.com.ng') . ($_SERVER['REQUEST_URI'] ?? '/'));
+    ?>
+        <link rel="canonical" href="<?= $this->esc($canonical) ?>">
+        <meta property="og:url" content="<?= $this->esc($canonical) ?>">
     <meta name="theme-color" content="<?= $this->esc((string) ($brand['themeColor'] ?? '#1b3d33')) ?>">
     <meta name="mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-capable" content="yes">

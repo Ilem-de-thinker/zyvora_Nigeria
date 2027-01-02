@@ -37,11 +37,11 @@ $langNames = ['en' => 'EN', 'pcm' => 'Pidgin', 'yo' => 'Yorùbá', 'fr' => 'FR',
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title><?= escape_html((string) ($seoTitle ?? $storeName)) ?></title>
   <meta name="description" content="<?= escape_html((string) ($seoDescription ?? '')) ?>">
-  <?php if (!empty($canonicalUrl)): ?><link rel="canonical" href="<?= escape_html((string) $canonicalUrl) ?>"><?php endif; ?>
+  <?php $canonical = !empty($canonicalUrl) ? (string)$canonicalUrl : ('https://' . ($_SERVER['HTTP_HOST'] ?? 'zyvora.com.ng') . ($_SERVER['REQUEST_URI'] ?? '/')); ?><link rel="canonical" href="<?= escape_html($canonical) ?>">
   <meta property="og:title" content="<?= escape_html((string) ($seoTitle ?? $storeName)) ?>">
   <meta property="og:description" content="<?= escape_html((string) ($seoDescription ?? '')) ?>">
   <meta property="og:type" content="website">
-  <?php if (!empty($canonicalUrl)): ?><meta property="og:url" content="<?= escape_html((string) $canonicalUrl) ?>"><?php endif; ?>
+  <meta property="og:url" content="<?= escape_html($canonical) ?>">
   <?php if (!empty($seoImage)): ?><meta property="og:image" content="<?= escape_html((string) $seoImage) ?>"><?php endif; ?>
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="<?= escape_html((string) ($seoTitle ?? $storeName)) ?>">
