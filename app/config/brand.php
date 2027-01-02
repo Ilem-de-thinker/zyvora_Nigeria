@@ -26,7 +26,7 @@ function load_brand_config(): array
     };
 
     $domain = $get('BRAND_DOMAIN', 'zyvora.com.ng');
-    $shortName = $get('APP_NAME', $get('BRAND_SHORT_NAME', 'Zyvora NG'));
+    $shortName = $get('APP_NAME', $get('BRAND_SHORT_NAME', 'Zyvora Nigeria'));
 
     return [
         'name' => $get('BRAND_NAME', 'Zyvora Nigeria'),

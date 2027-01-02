@@ -3,7 +3,7 @@
  */
 'use strict';
 
-const CACHE_VERSION = 'v1';
+const CACHE_VERSION = 'v2';
 const CORE_CACHE = `zyvora-core-${CACHE_VERSION}`;
 const STATIC_CACHE = `zyvora-static-${CACHE_VERSION}`;
 const OFFLINE_URL = '/offline.html';
@@ -109,6 +109,15 @@ self.addEventListener('fetch', (event) => {
   if (req.mode === 'navigate') {
     event.respondWith(
       fetch(req).catch(async () => {
+        // If the browser reports being online, the failure is likely transient;
+        // retry once before falling back to the offline shell.
+        if (self.navigator && self.navigator.onLine) {
+          try {
+            return await fetch(req);
+          } catch {
+            // fall through to offline handling
+          }
+        }
         const cachedOffline = await caches.match(OFFLINE_URL);
         if (cachedOffline) {
           return cachedOffline;
