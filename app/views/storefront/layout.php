@@ -38,7 +38,15 @@ $langNames = ['en' => 'EN', 'pcm' => 'Pidgin', 'yo' => 'Yorùbá', 'fr' => 'FR',
   <title><?= escape_html((string) ($seoTitle ?? $storeName)) ?></title>
   <meta name="description" content="<?= escape_html((string) ($seoDescription ?? '')) ?>">
   <?php if (!empty($canonicalUrl)): ?><link rel="canonical" href="<?= escape_html((string) $canonicalUrl) ?>"><?php endif; ?>
+  <meta property="og:title" content="<?= escape_html((string) ($seoTitle ?? $storeName)) ?>">
+  <meta property="og:description" content="<?= escape_html((string) ($seoDescription ?? '')) ?>">
+  <meta property="og:type" content="website">
+  <?php if (!empty($canonicalUrl)): ?><meta property="og:url" content="<?= escape_html((string) $canonicalUrl) ?>"><?php endif; ?>
   <?php if (!empty($seoImage)): ?><meta property="og:image" content="<?= escape_html((string) $seoImage) ?>"><?php endif; ?>
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="<?= escape_html((string) ($seoTitle ?? $storeName)) ?>">
+  <meta name="twitter:description" content="<?= escape_html((string) ($seoDescription ?? '')) ?>">
+  <?php if (!empty($seoImage)): ?><meta name="twitter:image" content="<?= escape_html((string) $seoImage) ?>"><?php endif; ?>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Anton&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400&family=IBM+Plex+Sans:wght@400;500;600;700&family=Inter+Tight:wght@400;500;600;700&family=Jost:wght@300;400;500;600&family=Lora:ital,wght@0,500;0,600;1,400&family=Manrope:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;1,6..72,400&family=Nunito+Sans:wght@400;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Source+Sans+3:wght@400;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
