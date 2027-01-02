@@ -26,6 +26,11 @@ $layoutCsrf = isset($csrfToken) && is_string($csrfToken) && $csrfToken !== ''
     <?php endif; ?>
     <meta property="og:title" content="<?= $this->esc($pageTitle ?? 'Zyvora Nigeria') ?>">
     <meta property="og:type" content="website">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="<?= $this->esc($pageTitle ?? 'Zyvora Nigeria') ?>">
+    <?php if (!empty($seoDescription)): ?>
+        <meta name="twitter:description" content="<?= $this->esc((string) $seoDescription) ?>">
+    <?php endif; ?>
     <?php if (!empty($canonicalUrl)): ?>
         <link rel="canonical" href="<?= $this->esc((string) $canonicalUrl) ?>">
         <meta property="og:url" content="<?= $this->esc((string) $canonicalUrl) ?>">
